@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091426">
+<title>TRUSTIFY | Stay Safe Online</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#091426;color:#f5f8ff;
+ min-height:100vh;
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:22px 7%;
+ border-bottom:1px solid #20324b;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px}
+.logo span{color:#42c8ff}
+button{cursor:pointer;font-weight:bold}
+.lang{
+ background:#182a43;color:white;border:1px solid #34506e;
+ padding:10px 16px;border-radius:10px;
+}
+main{max-width:850px;margin:65px auto;padding:0 20px}
+.hero{text-align:center}
+.tag{
+ color:#42c8ff;font-size:12px;letter-spacing:3px;
+ font-weight:bold;
+}
+h1{font-size:clamp(36px,7vw,58px);margin:18px 0}
+h1 span{color:#42c8ff}
+.subtitle{color:#aabbd1;line-height:1.8}
+.tabs{
+ display:flex;gap:12px;margin:38px 0 18px;
+}
+.tab{
+ flex:1;padding:15px;border-radius:12px;
+ border:1px solid #2b405e;background:#14243a;
+ color:#c7d5e8;
+}
+.tab.active{background:#123c5c;border-color:#42c8ff;color:white}
+.panel{
+ background:#122139;border:1px solid #263c5a;
+ padding:25px;border-radius:18px;
+}
+label{display:block;margin-bottom:12px;font-weight:bold}
+textarea{
+ width:100%;height:160px;padding:16px;
+ border-radius:12px;border:1px solid #38516f;
+ background:#091426;color:white;font-size:15px;
+ resize:vertical;outline:none;
+}
+textarea:focus{border-color:#42c8ff}
+.analyze{
+ width:100%;margin-top:18px;padding:16px;
+ border:0;border-radius:12px;
+ background:#28b9ed;color:#06172a;font-size:16px;
+}
+.result{
+ display:none;margin-top:20px;padding:20px;
+ border-radius:12px;background:#0b192c;
+ border:1px solid #38516f;line-height:1.8;
+}
+.result h3{margin-top:0}
+.warning{color:#ffb65c}
+.safe{color:#50dda6}
+footer{
+ text-align:center;color:#8194ac;
+ padding:35px 15px;font-size:12px;line-height:1.8;
+}
+@media(max-width:500px){
+ main{margin:40px auto}
+ header{padding:18px}
+ .tabs{gap:7px}
+ .tab{font-size:12px;padding:12px 5px}
+ .panel{padding:17px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">TRUST<span>IFY</span></div>
+ <button class="lang" id="lang">العربية</button>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="tag">YOUR DIGITAL SAFETY PARTNER</div>
+  <h1 id="heading">Stay Safe.<br><span>Stay Trustify.</span></h1>
+  <p class="subtitle" id="subtitle">
+   Check suspicious messages and job offers before you trust them.
+  </p>
+ </section>
+
+ <div class="tabs">
+  <button class="tab active" id="messageTab">Message Check</button>
+  <button class="tab" id="jobTab">Job Offer Check</button>
+ </div>
+
+ <section class="panel">
+  <label id="inputLabel">Paste your suspicious message here</label>
+  <textarea id="userText" placeholder="Paste a message or offer here..."></textarea>
+  <button class="analyze" id="analyze">Analyze Now →</button>
+  <div class="result" id="result" aria-live="polite"></div>
+ </section>
+</main>
+
+<footer id="footer">
+ TRUSTIFY helps identify warning signs. It cannot guarantee that a message or offer is safe.
+<br>© 2026 TRUSTIFY. All rights reserved.
+</footer>
+
+<script>
+let language="en";
+let mode="message";
+
+const translations={
+ en:{
+  heading:'Stay Safe.<br><span>Stay Trustify.</span>',
+  subtitle:"Check suspicious messages and job offers before you trust them.",
+  message:"Message Check",job:"Job Offer Check",
+  label:"Paste your suspicious message here",
+  placeholder:"Paste a message or offer here...",
+  analyze:"Analyze Now →",empty:"Please enter some text first.",
+  warning:"Warning signs detected",
+  low:"No obvious warning signs found",
+  caution:"Potential warning signs",
+  disclaimer:"This is a preliminary automated check, not a guarantee.",
+  footer:"TRUSTIFY helps identify warning signs. It cannot guarantee that a message or offer is safe.",
+  flags:["Urgent or threatening language","Requests for money or fees","Requests for passwords or verification codes","Unusually attractive promises","Suspicious links or contact details"],
+  good:"No obvious warning phrases were detected. Stay cautious and verify independently."
+ },
+ ar:{
+  heading:'خليك آمن.<br><span>خليك مع TRUSTIFY.</span>',
+  subtitle:"افحص الرسائل المشبوهة وعروض العمل قبل ما تثق فيها.",
+  message:"فحص الرسائل",job:"فحص عروض العمل",
+  label:"الصق الرسالة أو العرض هنا",
+  placeholder:"الصق الرسالة أو عرض العمل هنا...",
+  analyze:"ابدأ الفحص ←",empty:"من فضلك اكتب النص الأول.",
+  warning:"تم اكتشاف علامات تحذيرية",
+  low:"لم نكتشف علامات تحذير واضحة",
+  caution:"علامات محتملة تستحق الانتباه",
+  disclaimer:"هذا فحص أولي آلي وليس ضمانًا لسلامة الرسالة أو العرض.",
+  footer:"يساعد TRUSTIFY في اكتشاف علامات الخطر، لكنه لا يضمن أن الرسالة أو العرض آمن.",
+  flags:["لغة الاستعجال أو التهديد","طلب أموال أو رسوم","طلب كلمات مرور أو أكواد تحقق","وعود غير واقعية أو مغرية جدًا","روابط أو بيانات تواصل مشبوهة"],
+  good:"لم نكتشف عبارات تحذيرية واضحة. كن حذرًا وتحقق من المصدر بنفسك."
+ }
+};
+
+const suspicious={
+ urgent:["urgent","immediately","act now","limited time","حالا","فورا","فوراً","بسرعة","بشكل عاجل","آخر فرصة"],
+ money:["fee","payment","transfer money","deposit","pay first","رسوم","ادفع","تحويل أموال","مبلغ مالي","إيداع"],
+ password:["password","verification code","otp","bank details","كلمة المرور","كود التحقق","رمز التحقق","بيانات البنك"],
+ promises:["guaranteed income","easy money","no experience needed","earn millions","دخل مضمون","اربح الملايين","بدون خبرة","ربح مضمون"],
+ links:["bit.ly","tinyurl","click here","http://","اضغط هنا","رابط التسجيل"]
+};
+
+function updateLanguage(){
+ const t=translations[language];
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==="ar"?"rtl":"ltr";
+ document.getElementById("lang").textContent=language==="en"?"العربية":"English";
+ document.getElementById("heading").innerHTML=t.heading;
+ document.getElementById("subtitle").textContent=t.subtitle;
+ document.getElementById("messageTab").textContent=t.message;
+ document.getElementById("jobTab").textContent=t.job;
+ document.getElementById("inputLabel").textContent=t.label;
+ document.getElementById("userText").placeholder=t.placeholder;
+ document.getElementById("analyze").textContent=t.analyze;
+ document.getElementById("footer").textContent=t.footer;
+ document.getElementById("result").style.display="none";
+}
+
+function setMode(newMode){
+ mode=newMode;
+ document.getElementById("messageTab").classList.toggle("active",mode==="message");
+ document.getElementById("jobTab").classList.toggle("active",mode==="job");
+ document.getElementById("inputLabel").textContent=
+ mode==="job"?(language==="en"?"Paste the job offer here":"الصق عرض العمل هنا"):
+ translations[language].label;
+ document.getElementById("result").style.display="none";
+}
+
+function analyzeText(){
+ const text=document.getElementById("userText").value.trim();
+ const t=translations[language];
+ const result=document.getElementById("result");
+ if(!text){
+  result.style.display="block";
+  result.textContent=t.empty;
+  return;
+ }
+ const lower=text.toLowerCase();
+ let found=[];
+ Object.keys(suspicious).forEach((key)=>{
+  if(suspicious[key].some(word=>lower.includes(word))){
+   found.push(t.flags[Object.keys(suspicious).indexOf(key)]);
+  }
+ });
+ result.style.display="block";
+ result.replaceChildren();
+ const title=document.createElement("h3");
+ title.textContent=found.length?t.warning:t.low;
+ title.className=found.length?"warning":"safe";
+ result.appendChild(title);
+ if(found.length){
+  found.forEach(item=>{
+   const p=document.createElement("p");
+   p.textContent="⚠️ "+item;
+   result.appendChild(p);
+  });
+ }else{
+  const p=document.createElement("p");
+  p.textContent=t.good;
+  result.appendChild(p);
+ }
+ const note=document.createElement("p");
+ note.textContent=t.disclaimer;
+ result.appendChild(note);
+}
+
+document.getElementById("lang").addEventListener("click",()=>{
+ language=language==="en"?"ar":"en";
+ updateLanguage();
+});
+document.getElementById("messageTab").addEventListener("click",()=>setMode("message"));
+document.getElementById("jobTab").addEventListener("click",()=>setMode("job"));
+document.getElementById("analyze").addEventListener("click",analyzeText);
+
+updateLanguage();
+</script>
+</body>
+</html>
