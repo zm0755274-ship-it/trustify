@@ -7,115 +7,44 @@
 <title>TRUSTIFY | Stay Safe Online</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:#091426;color:#f5f8ff;
- min-height:100vh;
-}
-header{
- display:flex;justify-content:space-between;
- align-items:center;padding:22px 7%;
- border-bottom:1px solid #20324b;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#091426;color:#f5f8ff;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #20324b}
 .logo{font-size:25px;font-weight:800;letter-spacing:2px}
 .logo span{color:#42c8ff}
 button{cursor:pointer;font-weight:bold;transition:0.2s}
-.lang{
- background:#182a43;color:white;border:1px solid #34506e;
- padding:10px 16px;border-radius:10px;
-}
+.lang{background:#182a43;color:white;border:1px solid #34506e;padding:10px 16px;border-radius:10px}
 main{max-width:850px;margin:50px auto;padding:0 20px}
 .hero{text-align:center}
-.tag{
- color:#42c8ff;font-size:12px;letter-spacing:3px;
- font-weight:bold;
-}
+.tag{color:#42c8ff;font-size:12px;letter-spacing:3px;font-weight:bold}
 h1{font-size:clamp(34px,7vw,54px);margin:16px 0}
 h1 span{color:#42c8ff}
 .subtitle{color:#aabbd1;line-height:1.8}
-.tabs{
- display:flex;gap:12px;margin:34px 0 18px;
-}
-.tab{
- flex:1;padding:15px;border-radius:12px;
- border:1px solid #2b405e;background:#14243a;
- color:#c7d5e8;font-size:15px;
-}
+.tabs{display:flex;gap:12px;margin:34px 0 18px}
+.tab{flex:1;padding:15px;border-radius:12px;border:1px solid #2b405e;background:#14243a;color:#c7d5e8;font-size:15px}
 .tab.active{background:#123c5c;border-color:#42c8ff;color:white}
-.panel{
- background:#122139;border:1px solid #263c5a;
- padding:25px;border-radius:18px;
-}
-.label-row{
- display:flex;justify-content:space-between;align-items:center;
- margin-bottom:12px;
-}
+.panel{background:#122139;border:1px solid #263c5a;padding:25px;border-radius:18px}
+.label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 label{font-weight:bold}
-.clear-btn{
- background:transparent;border:1px solid #38516f;color:#aabbd1;
- padding:5px 12px;border-radius:8px;font-size:12px;
-}
+.clear-btn{background:transparent;border:1px solid #38516f;color:#aabbd1;padding:5px 12px;border-radius:8px;font-size:12px}
 .clear-btn:hover{border-color:#42c8ff;color:white}
-textarea{
- width:100%;height:160px;padding:16px;
- border-radius:12px;border:1px solid #38516f;
- background:#091426;color:white;font-size:15px;
- resize:vertical;outline:none;line-height:1.6;
-}
+textarea{width:100%;height:160px;padding:16px;border-radius:12px;border:1px solid #38516f;background:#091426;color:white;font-size:15px;resize:vertical;outline:none;line-height:1.6}
 textarea:focus{border-color:#42c8ff}
-.analyze{
- width:100%;margin-top:18px;padding:16px;
- border:0;border-radius:12px;
- background:#28b9ed;color:#06172a;font-size:16px;
-}
+.analyze{width:100%;margin-top:18px;padding:16px;border:0;border-radius:12px;background:#28b9ed;color:#06172a;font-size:16px}
 .analyze:hover{background:#42c8ff}
-.result{
- display:none;margin-top:22px;padding:22px;
- border-radius:14px;background:#0b192c;
- border:1px solid #38516f;line-height:1.8;
-}
-.score-box{
- display:flex;justify-content:space-between;align-items:center;
- padding-bottom:14px;margin-bottom:16px;
- border-bottom:1px solid #20324b;flex-wrap:wrap;gap:10px;
-}
-.badge{
- padding:6px 14px;border-radius:20px;font-size:14px;font-weight:bold;
-}
+.result{display:none;margin-top:22px;padding:22px;border-radius:14px;background:#0b192c;border:1px solid #38516f;line-height:1.8}
+.score-box{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #20324b;flex-wrap:wrap;gap:10px}
+.badge{padding:6px 14px;border-radius:20px;font-size:14px;font-weight:bold}
 .high{background:rgba(255,82,82,0.15);color:#ff6b6b;border:1px solid #ff6b6b}
 .medium{background:rgba(255,182,92,0.15);color:#ffb65c;border:1px solid #ffb65c}
 .low{background:rgba(80,221,166,0.15);color:#50dda6;border:1px solid #50dda6}
-.section-title{
- font-weight:bold;color:#42c8ff;margin:14px 0 8px;font-size:15px;
-}
-.flag-item{
- background:#122139;padding:10px 14px;border-radius:8px;
- margin-bottom:8px;border-inline-start:3px solid #ffb65c;font-size:14px;
-}
-.keywords{
- display:inline-block;background:#1d314d;color:#ff8787;
- padding:2px 8px;border-radius:6px;font-size:12px;margin:2px;
-}
-.tips-box{
- background:#10243e;padding:14px;border-radius:10px;
- margin-top:16px;border:1px solid #26456b;font-size:14px;
-}
+.section-title{font-weight:bold;color:#42c8ff;margin:14px 0 8px;font-size:15px}
+.flag-item{background:#122139;padding:10px 14px;border-radius:8px;margin-bottom:8px;border-inline-start:3px solid #ffb65c;font-size:14px}
+.keywords{display:inline-block;background:#1d314d;color:#ff8787;padding:2px 8px;border-radius:6px;font-size:12px;margin:2px}
+.tips-box{background:#10243e;padding:14px;border-radius:10px;margin-top:16px;border:1px solid #26456b;font-size:14px}
 .tips-box ul{margin:8px 0 0;padding-inline-start:20px}
-.disclaimer{
- font-size:12px;color:#8194ac;margin-top:16px;
- padding-top:10px;border-top:1px solid #1b2c44;
-}
-footer{
- text-align:center;color:#8194ac;
- padding:35px 15px;font-size:12px;line-height:1.8;
-}
-@media(max-width:500px){
- main{margin:35px auto}
- header{padding:18px}
- .tabs{gap:7px}
- .tab{font-size:13px;padding:12px 5px}
- .panel{padding:17px}
-}
+.disclaimer{font-size:12px;color:#8194ac;margin-top:16px;padding-top:10px;border-top:1px solid #1b2c44}
+footer{text-align:center;color:#8194ac;padding:35px 15px;font-size:12px;line-height:1.8}
+@media(max-width:500px){main{margin:35px auto}header{padding:18px}.tabs{gap:7px}.tab{font-size:13px;padding:12px 5px}.panel{padding:17px}}
 </style>
 </head>
 <body>
@@ -123,21 +52,16 @@ footer{
  <div class="logo">TRUST<span>IFY</span></div>
  <button class="lang" id="lang">العربية</button>
 </header>
-
 <main>
  <section class="hero">
   <div class="tag">YOUR DIGITAL SAFETY PARTNER</div>
   <h1 id="heading">Stay Safe.<br><span>Stay Trustify.</span></h1>
-  <p class="subtitle" id="subtitle">
-   Check suspicious messages and job offers before you trust them.
-  </p>
+  <p class="subtitle" id="subtitle">Check suspicious messages and job offers before you trust them.</p>
  </section>
-
  <div class="tabs">
   <button class="tab active" id="messageTab">Message Check</button>
   <button class="tab" id="jobTab">Job Offer Check</button>
  </div>
-
  <section class="panel">
   <div class="label-row">
    <label id="inputLabel">Paste your suspicious message here</label>
@@ -148,120 +72,46 @@ footer{
   <div class="result" id="result" aria-live="polite"></div>
  </section>
 </main>
-
-<footer id="footer">
- TRUSTIFY helps identify warning signs. It cannot guarantee that a message or offer is safe.
-<br>© 2026 TRUSTIFY. All rights reserved.
-</footer>
-
+<footer id="footer">TRUSTIFY helps identify warning signs. It cannot guarantee that a message or offer is safe.<br>© 2026 TRUSTIFY. All rights reserved.</footer>
 <script>
-let language="en";
-let mode="message";
-
+let language="en",mode="message";
 const translations={
  en:{
   heading:'Stay Safe.<br><span>Stay Trustify.</span>',
   subtitle:"Check suspicious messages and job offers before you trust them.",
   message:"Message Check",job:"Job Offer Check",
-  labelMsg:"Paste your suspicious message here",
-  labelJob:"Paste the job offer details here",
-  placeholderMsg:"Paste a message, SMS, or WhatsApp text here...",
-  placeholderJob:"Paste the job description, salary offer, or recruiter message...",
-  clear:"Clear",
-  analyze:"Analyze Now →",
-  empty:"Please paste or type some text first.",
-  riskHigh:"High Risk — Likely Scam",
-  riskMed:"Medium Risk — Suspicious",
-  riskLow:"Low Risk — No Obvious Traps",
-  scoreLabel:"Risk Score:",
-  detectedTitle:"Detected Warning Signs:",
-  matchedWords:"Matched triggers:",
-  tipsTitle:"Safety Advice Before You Act:",
-  disclaimer:"This is an automated rule-based check, not a 100% guarantee. Always verify independently.",
+  labelMsg:"Paste your suspicious message here",labelJob:"Paste the job offer details here",
+  placeholderMsg:"Paste a message, SMS, or WhatsApp text here...",placeholderJob:"Paste the job description, salary offer, or recruiter message...",
+  clear:"Clear",analyze:"Analyze Now →",empty:"Please paste or type some text first.",
+  riskHigh:"High Risk — Likely Scam",riskMed:"Medium Risk — Suspicious",riskLow:"Low Risk — No Obvious Traps",
+  scoreLabel:"Risk Score:",detectedTitle:"Detected Warning Signs:",matchedWords:"Matched triggers:",
+  tipsTitle:"Safety Advice Before You Act:",disclaimer:"This is an automated rule-based check, not a 100% guarantee. Always verify independently.",
   footer:"TRUSTIFY helps identify warning signs. It cannot guarantee that a message or offer is safe.",
   good:"No obvious scam phrases were detected. However, stay cautious if the sender is unknown.",
-  tipsHigh:[
-   "Do NOT send any money, fees, or deposits.",
-   "Never share OTP codes, passwords, or bank/card details.",
-   "Block the sender and do not click unknown links."
-  ],
-  tipsMed:[
-   "Search for the company or sender's official website independently.",
-   "Ask for official documentation before sharing personal info.",
-   "Beware of pressure to decide quickly."
-  ],
-  tipsLow:[
-   "Verify the sender's official email domain or phone number.",
-   "Never pay upfront fees for any prize or job."
-  ]
+  tipsHigh:["Do NOT send any money, fees, or deposits.","Never share OTP codes, passwords, or bank/card details.","Block the sender and do not click unknown links."],
+  tipsMed:["Search for the company or sender's official website independently.","Ask for official documentation before sharing personal info.","Beware of pressure to decide quickly."],
+  tipsLow:["Verify the sender's official email domain or phone number.","Never pay upfront fees for any prize or job."]
  },
  ar:{
   heading:'خليك آمن.<br><span>خليك مع TRUSTIFY.</span>',
   subtitle:"افحص الرسائل المشبوهة وعروض العمل قبل ما تثق فيها.",
   message:"فحص الرسائل",job:"فحص عروض العمل",
-  labelMsg:"الصق الرسالة المشبوهة هنا",
-  labelJob:"الصق تفاصيل عرض العمل هنا",
-  placeholderMsg:"الصق نص الرسالة أو رسالة الواتساب هنا...",
-  placeholderJob:"الصق تفاصيل الوظيفة، الراتب المعروض، أو رسالة التوظيف...",
-  clear:"مسح النص",
-  analyze:"ابدأ الفحص ←",
-  empty:"من فضلك اكتب أو الصق النص الأول.",
-  riskHigh:"خطورة مرتفعة جداً — احتمال احتيال كبير",
-  riskMed:"خطورة متوسطة — علامات تستحق الحذر",
-  riskLow:"خطورة منخفضة — لا توجد علامات واضحة",
-  scoreLabel:"مؤشر الخطورة:",
-  detectedTitle:"علامات الخطر التي تم اكتشافها:",
-  matchedWords:"الكلمات المشبوهة في النص:",
-  tipsTitle:"نصائح هامة قبل ما ترد أو تتصرف:",
-  disclaimer:"هذا فحص آلي مبني على قواعد التحليل وليس ضمانًا بنسبة 100%. تحقق دائمًا من المصدر الرسمي.",
+  labelMsg:"الصق الرسالة المشبوهة هنا",labelJob:"الصق تفاصيل عرض العمل هنا",
+  placeholderMsg:"الصق نص الرسالة أو رسالة الواتساب هنا...",placeholderJob:"الصق تفاصيل الوظيفة، الراتب المعروض، أو رسالة التوظيف...",
+  clear:"مسح النص",analyze:"ابدأ الفحص ←",empty:"من فضلك اكتب أو الصق النص الأول.",
+  riskHigh:"خطورة مرتفعة جداً — احتمال احتيال كبير",riskMed:"خطورة متوسطة — علامات تستحق الحذر",riskLow:"خطورة منخفضة — لا توجد علامات واضحة",
+  scoreLabel:"مؤشر الخطورة:",detectedTitle:"علامات الخطر التي تم اكتشافها:",matchedWords:"الكلمات المشبوهة في النص:",
+  tipsTitle:"نصائح هامة قبل ما ترد أو تتصرف:",disclaimer:"هذا فحص آلي مبني على قواعد التحليل وليس ضمانًا بنسبة 100%. تحقق دائمًا من المصدر الرسمي.",
   footer:"يساعد TRUSTIFY في اكتشاف علامات الخطر، لكنه لا يضمن أن الرسالة أو العرض آمن.",
   good:"لم نكتشف عبارات احتيال واضحة في النص، لكن خليك حذر لو المرسل مجهول.",
-  tipsHigh:[
-   "إوعى تحول أي فلوس أو تدفع رسوم تحت أي مسمى.",
-   "لا تشارك كود التحقق (OTP) أو كلمة المرور أو بيانات بطاقتك البنكية نهائياً.",
-   "تجاهل الرسالة ولا تضغط على أي روابط مرفقة."
-  ],
-  tipsMed:[
-   "ابحث عن اسم الشركة أو الجهة على جوجل وتأكد من موقعها الرسمي.",
-   "لا ترسل صورة بطاقتك الشخصية إلا بعد التأكد من هوية الشركة.",
-   "لا تستجيب لأسلوب الاستعجال والضغط لاتخاذ قرار سريع."
-  ],
-  tipsLow:[
-   "تأكد من رقم هاتف المرسل أو البريد الإلكتروني الرسمي للشركة.",
-   "تذكر: أي وظيفة حقيقية لا تطلب منك دفع أموال مقابل التعيين."
-  ]
+  tipsHigh:["إوعى تحول أي فلوس أو تدفع رسوم تحت أي مسمى.","لا تشارك كود التحقق (OTP) أو كلمة المرور أو بيانات بطاقتك البنكية نهائياً.","تجاهل الرسالة ولا تضغط على أي روابط مرفقة."],
+  tipsMed:["ابحث عن اسم الشركة أو الجهة على جوجل وتأكد من موقعها الرسمي.","لا ترسل صورة بطاقتك الشخصية إلا بعد التأكد من هوية الشركة.","لا تستجيب لأسلوب الاستعجال والضغط لاتخاذ قرار سريع."],
+  tipsLow:["تأكد من رقم هاتف المرسل أو البريد الإلكتروني الرسمي للشركة.","تذكر: أي وظيفة حقيقية لا تطلب منك دفع أموال مقابل التعيين."]
  }
 };
-
 const rules=[
- {
-  id:"urgent",weight:25,type:"both",
-  en:"Urgent pressure or threats to act immediately",
-  ar:"أسلوب ضغط واستعجال أو تهديد لإجبارك على التصرف بسرعة",
-  words:["urgent","immediately","act now","limited time","last chance","account suspended","blocked","24 hours","expire","حالا","فورا","فوراً","بسرعة","بشكل عاجل","آخر فرصة","سيتم إيقاف","حظر حسابك","خلال 24 ساعة","عرض محدود","الحق الفرصة"]
- },
- {
-  id:"money",weight:35,type:"both",
-  en:"Requests for upfront money, fees, or deposits",
-  ar:"طلب تحويل أموال أو دفع رسوم مسبقة",
-  words:["fee","payment","transfer money","deposit","pay first","registration fee","training fee","medical check fee","instapay","vodafone cash","رسوم","ادفع","تحويل أموال","مبلغ مالي","إيداع","رسوم تسجيل","رسوم تدريب","كشف طبي","انستا باي","فودافون كاش","مصاريف إدارية","تأمين"]
- },
- {
-  id:"credentials",weight:40,type:"both",
-  en:"Requests for OTP codes, passwords, or sensitive bank data",
-  ar:"طلب أكواد تحقق (OTP) أو كلمات مرور أو بيانات بنكية سرية",
-  words:["password","verification code","otp","pin","bank details","cvv","credit card","national id","كلمة المرور","كود التحقق","رمز التحقق","بيانات البنك","الرقم السري","رقم البطاقة","صورة البطاقة","الرقم القومي"]
- },
- {
-  id:"unrealistic",weight:25,type:"both",
-  en:"Unrealistic financial promises or guaranteed easy income",
-  ar:"وعود مالية غير واقعية أو أرباح خيالية مضمونة",
-  words:["guaranteed income","easy money","earn millions","100% profit","get rich","daily profit","won a prize","lottery","دخل مضمون","اربح الملايين","ربح مضمون","مكسب سريع","أرباح يومية","مبروك كسبت","جائزة مالية","سحب عشوائي"]
- },
- {
-  id:"links",weight:20,type:"both",
-  en:"Suspicious shortened links or external contact redirects",
-  ar:"روابط مختصرة مشبوهة أو توجيه للتواصل خارج المنصات الرسمية",
-  words:["bit.ly","tinyurl","t.me","wa.me","click here","http://","shorturl","اضغط هنا","رابط التسجيل","اضغط على الرابط","ادخل الرابط"]
- },
- {
+ {id:"urgent",weight:25,type:"both",en:"Urgent pressure or threats to act immediately",ar:"أسلوب ضغط واستعجال أو تهديد لإجبارك على التصرف بسرعة",words:["urgent","immediately","act now","limited time","last chance","account suspended","blocked","24 hours","expire","حالا","فورا","فوراً","بسرعة","بشكل عاجل","آخر فرصة","سيتم إيقاف","حظر حسابك","خلال 24 ساعة","عرض محدود","الحق الفرصة"]},
+ {id:"money",weight:35,type:"both",en:"Requests for upfront money, fees, or deposits",ar:"طلب تحويل أموال أو دفع رسوم مسبقة",words:["fee","payment","transfer money","deposit","pay first","registration fee","training fee","medical check fee","instapay","vodafone cash","رسوم","ادفع","تحويل أموال","مبلغ مالي","إيداع","رسوم تسجيل","رسوم تدريب","كشف طبي","انستا باي","فودافون كاش","مصاريف إدارية","تأمين"]},
+ {id:"credentials",weight:40,type:"both",en:"Requests for OTP codes, passwords, or sensitive bank data",ar:"طلب أكواد تحقق (OTP) أو كلمات مرور أو بيانات بنكية سرية",words:["password","verification code","otp","pin","bank details","cvv","credit card","national id","كلمة المرور","كود التحقق","رمز التحقق","بيانات البنك","الرقم السري","رقم البطاقة","صورة البطاقة","الرقم القومي"]},
+ {id:"unrealistic",weight:25,type:"both",en:"Unrealistic financial promises or guaranteed easy income",ar:"وعود مالية غير واقعية أو أرباح خيالية مضمونة",words:["guaranteed income","easy money","earn millions","100% profit","get rich","daily profit","won a prize","lottery","دخل مضمون","اربح الملايين","ربح مضمون","مكسب سريع","أرباح يومية","مبروك كسبت","جائزة مالية","سحب عشوائي"]},
+ {id:"links",weight:20,type:"both",en:"Suspicious shortened links or external contact redirects",ar:"روابط مختصرة مشبوهة أو توجيه للتواصل خارج المنصات الرسمية",words:["bit.ly","tinyurl","t.me","wa.me","click here","http://","shorturl","اضغط هنا","رابط التسجيل","اضغط على الرابط","ادخل الرابط"]},
