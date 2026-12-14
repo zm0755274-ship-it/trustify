@@ -35,7 +35,7 @@ label{font-weight:bold}
 textarea{width:100%;height:150px;padding:16px;border-radius:12px;border:1px solid #38516f;background:#091426;color:white;font-size:15px;resize:vertical;outline:none;line-height:1.6}
 textarea:focus{border-color:#42c8ff}
 .analyze{width:100%;margin-top:16px;padding:16px;border:0;border-radius:12px;background:#28b9ed;color:#06172a;font-size:16px}
-.result{display:none;margin-top:22px;padding:22px;border-radius:14px;background:#0b192c;border:1px solid #38516f;line-height:1.8}
+ .result{display:none;margin-top:22px;padding:22px;border-radius:14px;background:#0b192c;border:1px solid #38516f;line-height:1.8}
 .score-box{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #20324b;flex-wrap:wrap;gap:10px}
 .badge{padding:6px 14px;border-radius:20px;font-size:14px;font-weight:bold}
 .high{background:rgba(255,82,82,0.15);color:#ff6b6b;border:1px solid #ff6b6b}
@@ -222,7 +222,7 @@ const rules=[
  {id:"links",weight:20,type:"both",en:"Suspicious shortened links or external contact redirects",ar:"روابط مختصرة مشبوهة أو توجيه للتواصل خارج المنصات الرسمية",words:["bit.ly","tinyurl","t.me","wa.me","click here","http://","shorturl","اضغط هنا","رابط التسجيل","اضغط على الرابط","ادخل الرابط"]},
  {id:"job_traps",weight:30,type:"job",en:"Common fake job red flags (no experience, high pay from home, Telegram-only)",ar:"علامات وظائف وهمية شائعة (راتب خيالي بدون خبرة، تليجرام فقط، مهام بسيطة)",words:["no experience needed","work from home","telegram","whatsapp only","like videos","data entry","high salary","part time","بدون خبرة","شغل من البيت","العمل من المنزل","تليجرام","تواصل واتساب فقط","لايكات","تقييم منتجات","راتب خيالي","مهام بسيطة","قبول فوري"]}
 ];
-function updateLanguage(){
+ function updateLanguage(){
  const t=translations[language];
  document.documentElement.lang=language;
  document.documentElement.dir=language==="ar"?"rtl":"ltr";
@@ -238,71 +238,71 @@ function updateLanguage(){
  document.getElementById("analyze").textContent=t.analyze;
  document.getElementById("historyTitle").textContent=t.historyTitle;
  document.getElementById("clearHistory").textContent=t.clearHist;
-document.getElementById("toolsTitle").textContent=t.toolsTitle;
-document.getElementById("toolsSub").textContent=t.toolsSub;
-document.getElementById("t1Name").textContent=t.t1Name;document.getElementById("t1Desc").textContent=t.t1Desc;document.getElementById("t1Btn").textContent=t.t1Btn;
-document.getElementById("t2Name").textContent=t.t2Name;document.getElementById("t2Desc").textContent=t.t2Desc;document.getElementById("t2Btn").textContent=t.t2Btn;
-document.getElementById("t3Name").textContent=t.t3Name;document.getElementById("t3Desc").textContent=t.t3Desc;document.getElementById("t3Btn").textContent=t.t3Btn;
-document.getElementById("supTitle").textContent=t.supTitle;document.getElementById("supDesc").textContent=t.supDesc;
-document.getElementById("copyWalletBtn").textContent=t.copyWallet;document.getElementById("bmcBtn").textContent=t.bmc;
-document.getElementById("aboutBtn").textContent=t.aboutBtn;document.getElementById("privacyBtn").textContent=t.privacyBtn;
-document.getElementById("closeModal").textContent=t.close;document.getElementById("footerTxt").textContent=t.footer;
-setMode(mode);renderHistory();
+ document.getElementById("toolsTitle").textContent=t.toolsTitle;
+ document.getElementById("toolsSub").textContent=t.toolsSub;
+ document.getElementById("t1Name").textContent=t.t1Name;document.getElementById("t1Desc").textContent=t.t1Desc;document.getElementById("t1Btn").textContent=t.t1Btn;
+ document.getElementById("t2Name").textContent=t.t2Name;document.getElementById("t2Desc").textContent=t.t2Desc;document.getElementById("t2Btn").textContent=t.t2Btn;
+ document.getElementById("t3Name").textContent=t.t3Name;document.getElementById("t3Desc").textContent=t.t3Desc;document.getElementById("t3Btn").textContent=t.t3Btn;
+ document.getElementById("supTitle").textContent=t.supTitle;document.getElementById("supDesc").textContent=t.supDesc;
+ document.getElementById("copyWalletBtn").textContent=t.copyWallet;document.getElementById("bmcBtn").textContent=t.bmc;
+ document.getElementById("aboutBtn").textContent=t.aboutBtn;document.getElementById("privacyBtn").textContent=t.privacyBtn;
+ document.getElementById("closeModal").textContent=t.close;document.getElementById("footerTxt").textContent=t.footer;
+ setMode(mode);renderHistory();
 }
 function setMode(newMode){
-mode=newMode;const t=translations[language];
-document.getElementById("messageTab").classList.toggle("active",mode==="message");
-document.getElementById("jobTab").classList.toggle("active",mode==="job");
-document.getElementById("inputLabel").textContent=mode==="job"?t.labelJob:t.labelMsg;
-document.getElementById("userText").placeholder=mode==="job"?t.placeholderJob:t.placeholderMsg;
-document.getElementById("result").style.display="none";
+ mode=newMode;const t=translations[language];
+ document.getElementById("messageTab").classList.toggle("active",mode==="message");
+ document.getElementById("jobTab").classList.toggle("active",mode==="job");
+ document.getElementById("inputLabel").textContent=mode==="job"?t.labelJob:t.labelMsg;
+ document.getElementById("userText").placeholder=mode==="job"?t.placeholderJob:t.placeholderMsg;
+ document.getElementById("result").style.display="none";
 }
 function saveHistory(text,score,riskClass){
-let hist=JSON.parse(localStorage.getItem("trustify_hist")||"[]");
-hist.unshift({text:text.slice(0,80),score,riskClass});
-if(hist.length>5)hist=hist.slice(0,5);
-localStorage.setItem("trustify_hist",JSON.stringify(hist));renderHistory();
+ let hist=JSON.parse(localStorage.getItem("trustify_hist")||"[]");
+ hist.unshift({text:text.slice(0,80),score,riskClass});
+ if(hist.length>5)hist=hist.slice(0,5);
+ localStorage.setItem("trustify_hist",JSON.stringify(hist));renderHistory();
 }
 function renderHistory(){
-const hist=JSON.parse(localStorage.getItem("trustify_hist")||"[]");
-const box=document.getElementById("historyBox"),list=document.getElementById("historyList");
-if(!hist.length){box.style.display="none";return;}
-box.style.display="block";
-list.innerHTML=hist.map(h=>`<div class="history-item"><span class="history-text">${h.text}</span><span class="badge ${h.riskClass}" style="padding:3px 10px;font-size:12px">${h.score}%</span></div>`).join("");
+ const hist=JSON.parse(localStorage.getItem("trustify_hist")||"[]");
+ const box=document.getElementById("historyBox"),list=document.getElementById("historyList");
+ if(!hist.length){box.style.display="none";return;}
+ box.style.display="block";
+ list.innerHTML=hist.map(h=>`<div class="history-item"><span class="history-text">${h.text}</span><span class="badge ${h.riskClass}" style="padding:3px 10px;font-size:12px">${h.score}%</span></div>`).join("");
 }
 function analyzeText(){
-const text=document.getElementById("userText").value.trim();
-const t=translations[language],result=document.getElementById("result");
-if(!text){result.style.display="block";result.innerHTML=`<p class="warning">${t.empty}</p>`;return;}
-const lower=text.toLowerCase();let score=0,findings=[];
-rules.forEach(rule=>{
-if(rule.type==="job"&&mode!=="job")return;
-const matched=rule.words.filter(w=>lower.includes(w.toLowerCase()));
-if(matched.length>0){score+=rule.weight+(matched.length-1)*5;findings.push({reason:rule[language],words:matched});}
-});
-if(score>100)score=100;
-let riskClass="low",riskText=t.riskLow,tips=t.tipsLow;
-if(score>=50){riskClass="high";riskText=t.riskHigh;tips=t.tipsHigh;}
-else if(score>=20){riskClass="medium";riskText=t.riskMed;tips=t.tipsMed;}
-saveHistory(text,score,riskClass);
-lastReport=`🛡️ TRUSTIFY Safety Report\nResult: ${riskText} (${score}%)\n${findings.map(f=>"- "+f.reason).join("\n")}\nCheck messages free at: https://pages.dev`;
-let html=`<div class="score-box"><span class="badge ${riskClass}">${riskText}</span><strong>${t.scoreLabel} ${score}%</strong></div>`;
-if(findings.length>0){
-html+=`<div class="section-title">${t.detectedTitle}</div>`;
-findings.forEach(f=>{
-const badges=f.words.map(w=>`<span class="keywords">${w}</span>`).join(" ");
-html+=`<div class="flag-item"><div>⚠️ ${f.reason}</div><div style="margin-top:6px;font-size:12px;color:#aabbd1">${t.matchedWords} ${badges}</div></div>`;
-});
-}else{html+=`<p style="color:#50dda6">✅ ${t.good}</p>`;}
-html+=`<div class="tips-box"><strong>🛡️ ${t.tipsTitle}</strong><ul>${tips.map(tip=>`<li>${tip}</li>`).join("")}</ul></div>`;
-html+=`<button class="copy-res" id="copyBtn">📋 ${t.copyBtn}</button><div class="disclaimer">${t.disclaimer}</div>`;
-result.innerHTML=html;result.style.display="block";
-document.getElementById("copyBtn").addEventListener("click",()=>{navigator.clipboard.writeText(lastReport);document.getElementById("copyBtn").textContent="✅ "+t.copied;});
+ const text=document.getElementById("userText").value.trim();
+ const t=translations[language],result=document.getElementById("result");
+ if(!text){result.style.display="block";result.innerHTML=`<p class="warning">${t.empty}</p>`;return;}
+ const lower=text.toLowerCase();let score=0,findings=[];
+ rules.forEach(rule=>{
+  if(rule.type==="job"&&mode!=="job")return;
+  const matched=rule.words.filter(w=>lower.includes(w.toLowerCase()));
+  if(matched.length>0){score+=rule.weight+(matched.length-1)*5;findings.push({reason:rule[language],words:matched});}
+ });
+ if(score>100)score=100;
+ let riskClass="low",riskText=t.riskLow,tips=t.tipsLow;
+ if(score>=50){riskClass="high";riskText=t.riskHigh;tips=t.tipsHigh;}
+ else if(score>=20){riskClass="medium";riskText=t.riskMed;tips=t.tipsMed;}
+ saveHistory(text,score,riskClass);
+ lastReport=`🛡️ TRUSTIFY Safety Report\nResult: ${riskText} (${score}%)\n${findings.map(f=>"- "+f.reason).join("\n")}\nCheck messages free at: https://pages.dev`;
+ let html=`<div class="score-box"><span class="badge ${riskClass}">${riskText}</span><strong>${t.scoreLabel} ${score}%</strong></div>`;
+ if(findings.length>0){
+  html+=`<div class="section-title">${t.detectedTitle}</div>`;
+  findings.forEach(f=>{
+   const badges=f.words.map(w=>`<span class="keywords">${w}</span>`).join(" ");
+   html+=`<div class="flag-item"><div>⚠️ ${f.reason}</div><div style="margin-top:6px;font-size:12px;color:#aabbd1">${t.matchedWords} ${badges}</div></div>`;
+  });
+ }else{html+=`<p style="color:#50dda6">✅ ${t.good}</p>`;}
+ html+=`<div class="tips-box"><strong>🛡️ ${t.tipsTitle}</strong><ul>${tips.map(tip=>`<li>${tip}</li>`).join("")}</ul></div>`;
+ html+=`<button class="copy-res" id="copyBtn">📋 ${t.copyBtn}</button><div class="disclaimer">${t.disclaimer}</div>`;
+ result.innerHTML=html;result.style.display="block";
+ document.getElementById("copyBtn").addEventListener("click",()=>{navigator.clipboard.writeText(lastReport);document.getElementById("copyBtn").textContent="✅ "+t.copied;});
 }
 function openModal(title,body){
-document.getElementById("modalTitle").textContent=title;
-document.getElementById("modalBody").textContent=body;
-document.getElementById("modal").style.display="flex";
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalBody").textContent=body;
+ document.getElementById("modal").style.display="flex";
 }
 document.getElementById("lang").addEventListener("click",()=>{language=language==="en"?"ar":"en";updateLanguage();});
 document.getElementById("messageTab").addEventListener("click",()=>setMode("message"));
