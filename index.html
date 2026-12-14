@@ -13,23 +13,26 @@ header{display:flex;justify-content:space-between;align-items:center;padding:22p
 .logo span{color:#42c8ff}
 button{cursor:pointer;font-weight:bold;transition:0.2s}
 .lang{background:#182a43;color:white;border:1px solid #34506e;padding:10px 16px;border-radius:10px}
-main{max-width:850px;margin:50px auto;padding:0 20px}
+main{max-width:850px;margin:45px auto;padding:0 20px}
 .hero{text-align:center}
 .tag{color:#42c8ff;font-size:12px;letter-spacing:3px;font-weight:bold}
 h1{font-size:clamp(34px,7vw,54px);margin:16px 0}
 h1 span{color:#42c8ff}
 .subtitle{color:#aabbd1;line-height:1.8}
-.tabs{display:flex;gap:12px;margin:34px 0 18px}
+.tabs{display:flex;gap:12px;margin:30px 0 18px}
 .tab{flex:1;padding:15px;border-radius:12px;border:1px solid #2b405e;background:#14243a;color:#c7d5e8;font-size:15px}
 .tab.active{background:#123c5c;border-color:#42c8ff;color:white}
 .panel{background:#122139;border:1px solid #263c5a;padding:25px;border-radius:18px}
-.label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}
 label{font-weight:bold}
 .clear-btn{background:transparent;border:1px solid #38516f;color:#aabbd1;padding:5px 12px;border-radius:8px;font-size:12px}
 .clear-btn:hover{border-color:#42c8ff;color:white}
-textarea{width:100%;height:160px;padding:16px;border-radius:12px;border:1px solid #38516f;background:#091426;color:white;font-size:15px;resize:vertical;outline:none;line-height:1.6}
+.samples{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sample-btn{background:#182a43;color:#8ad8ff;border:1px dashed #38516f;padding:6px 11px;border-radius:8px;font-size:12px}
+.sample-btn:hover{border-color:#42c8ff;color:white}
+textarea{width:100%;height:155px;padding:16px;border-radius:12px;border:1px solid #38516f;background:#091426;color:white;font-size:15px;resize:vertical;outline:none;line-height:1.6}
 textarea:focus{border-color:#42c8ff}
-.analyze{width:100%;margin-top:18px;padding:16px;border:0;border-radius:12px;background:#28b9ed;color:#06172a;font-size:16px}
+.analyze{width:100%;margin-top:16px;padding:16px;border:0;border-radius:12px;background:#28b9ed;color:#06172a;font-size:16px}
 .analyze:hover{background:#42c8ff}
 .result{display:none;margin-top:22px;padding:22px;border-radius:14px;background:#0b192c;border:1px solid #38516f;line-height:1.8}
 .score-box{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #20324b;flex-wrap:wrap;gap:10px}
@@ -42,6 +45,12 @@ textarea:focus{border-color:#42c8ff}
 .keywords{display:inline-block;background:#1d314d;color:#ff8787;padding:2px 8px;border-radius:6px;font-size:12px;margin:2px}
 .tips-box{background:#10243e;padding:14px;border-radius:10px;margin-top:16px;border:1px solid #26456b;font-size:14px}
 .tips-box ul{margin:8px 0 0;padding-inline-start:20px}
+.copy-res{width:100%;margin-top:14px;padding:12px;border-radius:10px;border:1px solid #42c8ff;background:#123c5c;color:white;font-size:14px}
+.copy-res:hover{background:#194f78}
+.history-box{margin-top:26px;background:#122139;border:1px solid #263c5a;padding:18px;border-radius:16px;display:none}
+.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.history-item{background:#0b192c;padding:10px 12px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;border:1px solid #20324b}
+.history-text{color:#c7d5e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
 .disclaimer{font-size:12px;color:#8194ac;margin-top:16px;padding-top:10px;border-top:1px solid #1b2c44}
 footer{text-align:center;color:#8194ac;padding:35px 15px;font-size:12px;line-height:1.8}
 @media(max-width:500px){main{margin:35px auto}header{padding:18px}.tabs{gap:7px}.tab{font-size:13px;padding:12px 5px}.panel{padding:17px}}
@@ -67,14 +76,24 @@ footer{text-align:center;color:#8194ac;padding:35px 15px;font-size:12px;line-hei
    <label id="inputLabel">Paste your suspicious message here</label>
    <button class="clear-btn" id="clearBtn">Clear</button>
   </div>
+  <div class="samples">
+   <button class="sample-btn" id="sampleMsgBtn">Try Scam Message</button>
+   <button class="sample-btn" id="sampleJobBtn">Try Fake Job</button>
+  </div>
   <textarea id="userText" placeholder="Paste a message or offer here..."></textarea>
   <button class="analyze" id="analyze">Analyze Now →</button>
   <div class="result" id="result" aria-live="polite"></div>
  </section>
+ <section class="history-box" id="historyBox">
+  <div class="history-head">
+   <strong id="historyTitle" style="color:#42c8ff;font-size:14px">Recent Checks</strong>
+   <button class="clear-btn" id="clearHistory">Clear History</button>
+  </div>
+  <div id="historyList"></div>
+ </section>
 </main>
-<footer id="footer">TRUSTIFY helps identify warning signs. It cannot guarantee that a message or offer is safe.<br>© 2026 TRUSTIFY. All rights reserved.</footer>
-<script>
-let language="en",mode="message";
+ <script>
+let language="en",mode="message",lastReport="";
 const translations={
  en:{
   heading:'Stay Safe.<br><span>Stay Trustify.</span>',
@@ -82,12 +101,17 @@ const translations={
   message:"Message Check",job:"Job Offer Check",
   labelMsg:"Paste your suspicious message here",labelJob:"Paste the job offer details here",
   placeholderMsg:"Paste a message, SMS, or WhatsApp text here...",placeholderJob:"Paste the job description, salary offer, or recruiter message...",
-  clear:"Clear",analyze:"Analyze Now →",empty:"Please paste or type some text first.",
+  clear:"Clear",sampleMsg:"Try Scam Message",sampleJob:"Try Fake Job",
+  analyze:"Analyze Now →",empty:"Please paste or type some text first.",
   riskHigh:"High Risk — Likely Scam",riskMed:"Medium Risk — Suspicious",riskLow:"Low Risk — No Obvious Traps",
   scoreLabel:"Risk Score:",detectedTitle:"Detected Warning Signs:",matchedWords:"Matched triggers:",
-  tipsTitle:"Safety Advice Before You Act:",disclaimer:"This is an automated rule-based check, not a 100% guarantee. Always verify independently.",
+  tipsTitle:"Safety Advice Before You Act:",copyBtn:"Copy Warning Report to Share",copied:"Copied to clipboard!",
+  historyTitle:"Recent Checks (Saved on your device)",clearHist:"Clear History",
+  disclaimer:"This is an automated rule-based check, not a 100% guarantee. Always verify independently.",
   footer:"TRUSTIFY helps identify warning signs. It cannot guarantee that a message or offer is safe.",
   good:"No obvious scam phrases were detected. However, stay cautious if the sender is unknown.",
+  sampleMsgText:"URGENT: Your bank account is suspended! Click http://bit.ly and enter your OTP verification code immediately to avoid permanent block.",
+  sampleJobText:"Work from home! Earn $500 daily with no experience needed. Just like videos and contact us on Telegram only. Pay $20 registration fee to start.",
   tipsHigh:["Do NOT send any money, fees, or deposits.","Never share OTP codes, passwords, or bank/card details.","Block the sender and do not click unknown links."],
   tipsMed:["Search for the company or sender's official website independently.","Ask for official documentation before sharing personal info.","Beware of pressure to decide quickly."],
   tipsLow:["Verify the sender's official email domain or phone number.","Never pay upfront fees for any prize or job."]
@@ -98,12 +122,17 @@ const translations={
   message:"فحص الرسائل",job:"فحص عروض العمل",
   labelMsg:"الصق الرسالة المشبوهة هنا",labelJob:"الصق تفاصيل عرض العمل هنا",
   placeholderMsg:"الصق نص الرسالة أو رسالة الواتساب هنا...",placeholderJob:"الصق تفاصيل الوظيفة، الراتب المعروض، أو رسالة التوظيف...",
-  clear:"مسح النص",analyze:"ابدأ الفحص ←",empty:"من فضلك اكتب أو الصق النص الأول.",
+  clear:"مسح النص",sampleMsg:"جرب رسالة نصب",sampleJob:"جرب وظيفة وهمية",
+  analyze:"ابدأ الفحص ←",empty:"من فضلك اكتب أو الصق النص الأول.",
   riskHigh:"خطورة مرتفعة جداً — احتمال احتيال كبير",riskMed:"خطورة متوسطة — علامات تستحق الحذر",riskLow:"خطورة منخفضة — لا توجد علامات واضحة",
   scoreLabel:"مؤشر الخطورة:",detectedTitle:"علامات الخطر التي تم اكتشافها:",matchedWords:"الكلمات المشبوهة في النص:",
-  tipsTitle:"نصائح هامة قبل ما ترد أو تتصرف:",disclaimer:"هذا فحص آلي مبني على قواعد التحليل وليس ضمانًا بنسبة 100%. تحقق دائمًا من المصدر الرسمي.",
+  tipsTitle:"نصائح هامة قبل ما ترد أو تتصرف:",copyBtn:"نسخ تقرير الفحص لمشاركته وتحذير غيرك",copied:"تم نسخ التقرير بنجاح!",
+  historyTitle:"آخر الفحوصات (محفوظة على جهازك)",clearHist:"مسح السجل",
+  disclaimer:"هذا فحص آلي مبني على قواعد التحليل وليس ضمانًا بنسبة 100%. تحقق دائمًا من المصدر الرسمي.",
   footer:"يساعد TRUSTIFY في اكتشاف علامات الخطر، لكنه لا يضمن أن الرسالة أو العرض آمن.",
   good:"لم نكتشف عبارات احتيال واضحة في النص، لكن خليك حذر لو المرسل مجهول.",
+  sampleMsgText:"عاجل: سيتم إيقاف حسابك البنكي خلال 24 ساعة! اضغط على الرابط http://bit.ly وابعت كود التحقق OTP فوراً لتأكيد بيانات البطاقة.",
+  sampleJobText:"فرصة شغل من البيت براتب خيالي وربح مضمون بدون خبرة! مهام بسيطة ولايكات، التواصل تليجرام فقط مع دفع رسوم تدريب 200 جنيه فودافون كاش.",
   tipsHigh:["إوعى تحول أي فلوس أو تدفع رسوم تحت أي مسمى.","لا تشارك كود التحقق (OTP) أو كلمة المرور أو بيانات بطاقتك البنكية نهائياً.","تجاهل الرسالة ولا تضغط على أي روابط مرفقة."],
   tipsMed:["ابحث عن اسم الشركة أو الجهة على جوجل وتأكد من موقعها الرسمي.","لا ترسل صورة بطاقتك الشخصية إلا بعد التأكد من هوية الشركة.","لا تستجيب لأسلوب الاستعجال والضغط لاتخاذ قرار سريع."],
   tipsLow:["تأكد من رقم هاتف المرسل أو البريد الإلكتروني الرسمي للشركة.","تذكر: أي وظيفة حقيقية لا تطلب منك دفع أموال مقابل التعيين."]
@@ -127,9 +156,14 @@ function updateLanguage(){
  document.getElementById("messageTab").textContent=t.message;
  document.getElementById("jobTab").textContent=t.job;
  document.getElementById("clearBtn").textContent=t.clear;
+ document.getElementById("sampleMsgBtn").textContent=t.sampleMsg;
+ document.getElementById("sampleJobBtn").textContent=t.sampleJob;
  document.getElementById("analyze").textContent=t.analyze;
+ document.getElementById("historyTitle").textContent=t.historyTitle;
+ document.getElementById("clearHistory").textContent=t.clearHist;
  document.getElementById("footer").innerHTML=t.footer+"<br>© 2026 TRUSTIFY. All rights reserved.";
  setMode(mode);
+ renderHistory();
 }
 function setMode(newMode){
  mode=newMode;
@@ -139,6 +173,21 @@ function setMode(newMode){
  document.getElementById("inputLabel").textContent=mode==="job"?t.labelJob:t.labelMsg;
  document.getElementById("userText").placeholder=mode==="job"?t.placeholderJob:t.placeholderMsg;
  document.getElementById("result").style.display="none";
+}
+function saveHistory(text,score,riskClass){
+ let hist=JSON.parse(localStorage.getItem("trustify_hist")||"[]");
+ hist.unshift({text:text.slice(0,80),score,riskClass});
+ if(hist.length>5)hist=hist.slice(0,5);
+ localStorage.setItem("trustify_hist",JSON.stringify(hist));
+ renderHistory();
+}
+function renderHistory(){
+ const hist=JSON.parse(localStorage.getItem("trustify_hist")||"[]");
+ const box=document.getElementById("historyBox");
+ const list=document.getElementById("historyList");
+ if(!hist.length){box.style.display="none";return;}
+ box.style.display="block";
+ list.innerHTML=hist.map(h=>`<div class="history-item"><span class="history-text">${h.text}</span><span class="badge ${h.riskClass}" style="padding:3px 10px;font-size:12px">${h.score}%</span></div>`).join("");
 }
 function analyzeText(){
  const text=document.getElementById("userText").value.trim();
@@ -156,24 +205,7 @@ function analyzeText(){
  let riskClass="low",riskText=t.riskLow,tips=t.tipsLow;
  if(score>=50){riskClass="high";riskText=t.riskHigh;tips=t.tipsHigh;}
  else if(score>=20){riskClass="medium";riskText=t.riskMed;tips=t.tipsMed;}
+ saveHistory(text,score,riskClass);
+ lastReport=`🛡️ TRUSTIFY Safety Report\nResult: ${riskText} (${score}%)\n${findings.map(f=>"- "+f.reason).join("\n")}\nCheck messages free at: https://pages.dev`;
  let html=`<div class="score-box"><span class="badge ${riskClass}">${riskText}</span><strong>${t.scoreLabel} ${score}%</strong></div>`;
- if(findings.length>0){
-  html+=`<div class="section-title">${t.detectedTitle}</div>`;
-  findings.forEach(f=>{
-   const badges=f.words.map(w=>`<span class="keywords">${w}</span>`).join(" ");
-   html+=`<div class="flag-item"><div>⚠️ ${f.reason}</div><div style="margin-top:6px;font-size:12px;color:#aabbd1">${t.matchedWords} ${badges}</div></div>`;
-  });
- }else{html+=`<p style="color:#50dda6">✅ ${t.good}</p>`;}
- html+=`<div class="tips-box"><strong>🛡️ ${t.tipsTitle}</strong><ul>${tips.map(tip=>`<li>${tip}</li>`).join("")}</ul></div><div class="disclaimer">${t.disclaimer}</div>`;
- result.innerHTML=html;
- result.style.display="block";
-}
-document.getElementById("lang").addEventListener("click",()=>{language=language==="en"?"ar":"en";updateLanguage();});
-document.getElementById("messageTab").addEventListener("click",()=>setMode("message"));
-document.getElementById("jobTab").addEventListener("click",()=>setMode("job"));
-document.getElementById("analyze").addEventListener("click",analyzeText);
-document.getElementById("clearBtn").addEventListener("click",()=>{document.getElementById("userText").value="";document.getElementById("result").style.display="none";});
-updateLanguage();
-</script>
-</body>
-</html>
+<footer id="footer">TRUSTIFY helps identify warning signs. It cannot guarantee that a message or offer is safe.<br>© 2026 TRUSTIFY. All rights reserved.</footer>
