@@ -115,3 +115,65 @@ const rules=[
  {id:"credentials",weight:40,type:"both",en:"Requests for OTP codes, passwords, or sensitive bank data",ar:"طلب أكواد تحقق (OTP) أو كلمات مرور أو بيانات بنكية سرية",words:["password","verification code","otp","pin","bank details","cvv","credit card","national id","كلمة المرور","كود التحقق","رمز التحقق","بيانات البنك","الرقم السري","رقم البطاقة","صورة البطاقة","الرقم القومي"]},
  {id:"unrealistic",weight:25,type:"both",en:"Unrealistic financial promises or guaranteed easy income",ar:"وعود مالية غير واقعية أو أرباح خيالية مضمونة",words:["guaranteed income","easy money","earn millions","100% profit","get rich","daily profit","won a prize","lottery","دخل مضمون","اربح الملايين","ربح مضمون","مكسب سريع","أرباح يومية","مبروك كسبت","جائزة مالية","سحب عشوائي"]},
  {id:"links",weight:20,type:"both",en:"Suspicious shortened links or external contact redirects",ar:"روابط مختصرة مشبوهة أو توجيه للتواصل خارج المنصات الرسمية",words:["bit.ly","tinyurl","t.me","wa.me","click here","http://","shorturl","اضغط هنا","رابط التسجيل","اضغط على الرابط","ادخل الرابط"]},
+ {id:"job_traps",weight:30,type:"job",en:"Common fake job red flags (no experience, high pay from home, Telegram-only)",ar:"علامات وظائف وهمية شائعة (راتب خيالي بدون خبرة، تليجرام فقط، مهام بسيطة)",words:["no experience needed","work from home","telegram","whatsapp only","like videos","data entry","high salary","part time","بدون خبرة","شغل من البيت","العمل من المنزل","تليجرام","تواصل واتساب فقط","لايكات","تقييم منتجات","راتب خيالي","مهام بسيطة","قبول فوري"]}
+];
+function updateLanguage(){
+ const t=translations[language];
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==="ar"?"rtl":"ltr";
+ document.getElementById("lang").textContent=language==="en"?"العربية":"English";
+ document.getElementById("heading").innerHTML=t.heading;
+ document.getElementById("subtitle").textContent=t.subtitle;
+ document.getElementById("messageTab").textContent=t.message;
+ document.getElementById("jobTab").textContent=t.job;
+ document.getElementById("clearBtn").textContent=t.clear;
+ document.getElementById("analyze").textContent=t.analyze;
+ document.getElementById("footer").innerHTML=t.footer+"<br>© 2026 TRUSTIFY. All rights reserved.";
+ setMode(mode);
+}
+function setMode(newMode){
+ mode=newMode;
+ const t=translations[language];
+ document.getElementById("messageTab").classList.toggle("active",mode==="message");
+ document.getElementById("jobTab").classList.toggle("active",mode==="job");
+ document.getElementById("inputLabel").textContent=mode==="job"?t.labelJob:t.labelMsg;
+ document.getElementById("userText").placeholder=mode==="job"?t.placeholderJob:t.placeholderMsg;
+ document.getElementById("result").style.display="none";
+}
+function analyzeText(){
+ const text=document.getElementById("userText").value.trim();
+ const t=translations[language];
+ const result=document.getElementById("result");
+ if(!text){result.style.display="block";result.innerHTML=`<p class="warning">${t.empty}</p>`;return;}
+ const lower=text.toLowerCase();
+ let score=0,findings=[];
+ rules.forEach(rule=>{
+  if(rule.type==="job"&&mode!=="job")return;
+  const matched=rule.words.filter(w=>lower.includes(w.toLowerCase()));
+  if(matched.length>0){score+=rule.weight+(matched.length-1)*5;findings.push({reason:rule[language],words:matched});}
+ });
+ if(score>100)score=100;
+ let riskClass="low",riskText=t.riskLow,tips=t.tipsLow;
+ if(score>=50){riskClass="high";riskText=t.riskHigh;tips=t.tipsHigh;}
+ else if(score>=20){riskClass="medium";riskText=t.riskMed;tips=t.tipsMed;}
+ let html=`<div class="score-box"><span class="badge ${riskClass}">${riskText}</span><strong>${t.scoreLabel} ${score}%</strong></div>`;
+ if(findings.length>0){
+  html+=`<div class="section-title">${t.detectedTitle}</div>`;
+  findings.forEach(f=>{
+   const badges=f.words.map(w=>`<span class="keywords">${w}</span>`).join(" ");
+   html+=`<div class="flag-item"><div>⚠️ ${f.reason}</div><div style="margin-top:6px;font-size:12px;color:#aabbd1">${t.matchedWords} ${badges}</div></div>`;
+  });
+ }else{html+=`<p style="color:#50dda6">✅ ${t.good}</p>`;}
+ html+=`<div class="tips-box"><strong>🛡️ ${t.tipsTitle}</strong><ul>${tips.map(tip=>`<li>${tip}</li>`).join("")}</ul></div><div class="disclaimer">${t.disclaimer}</div>`;
+ result.innerHTML=html;
+ result.style.display="block";
+}
+document.getElementById("lang").addEventListener("click",()=>{language=language==="en"?"ar":"en";updateLanguage();});
+document.getElementById("messageTab").addEventListener("click",()=>setMode("message"));
+document.getElementById("jobTab").addEventListener("click",()=>setMode("job"));
+document.getElementById("analyze").addEventListener("click",analyzeText);
+document.getElementById("clearBtn").addEventListener("click",()=>{document.getElementById("userText").value="";document.getElementById("result").style.display="none";});
+updateLanguage();
+</script>
+</body>
+</html>
