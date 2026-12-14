@@ -92,7 +92,8 @@ footer{text-align:center;color:#8194ac;padding:35px 15px;font-size:12px;line-hei
   <div id="historyList"></div>
  </section>
 </main>
- <script>
+<footer id="footer">TRUSTIFY helps identify warning signs. It cannot guarantee that a message or offer is safe.<br>© 2026 TRUSTIFY. All rights reserved.</footer>
+<script>
 let language="en",mode="message",lastReport="";
 const translations={
  en:{
@@ -138,7 +139,7 @@ const translations={
   tipsLow:["تأكد من رقم هاتف المرسل أو البريد الإلكتروني الرسمي للشركة.","تذكر: أي وظيفة حقيقية لا تطلب منك دفع أموال مقابل التعيين."]
  }
 };
-const rules=[
+ const rules=[
  {id:"urgent",weight:25,type:"both",en:"Urgent pressure or threats to act immediately",ar:"أسلوب ضغط واستعجال أو تهديد لإجبارك على التصرف بسرعة",words:["urgent","immediately","act now","limited time","last chance","account suspended","blocked","24 hours","expire","حالا","فورا","فوراً","بسرعة","بشكل عاجل","آخر فرصة","سيتم إيقاف","حظر حسابك","خلال 24 ساعة","عرض محدود","الحق الفرصة"]},
  {id:"money",weight:35,type:"both",en:"Requests for upfront money, fees, or deposits",ar:"طلب تحويل أموال أو دفع رسوم مسبقة",words:["fee","payment","transfer money","deposit","pay first","registration fee","training fee","medical check fee","instapay","vodafone cash","رسوم","ادفع","تحويل أموال","مبلغ مالي","إيداع","رسوم تسجيل","رسوم تدريب","كشف طبي","انستا باي","فودافون كاش","مصاريف إدارية","تأمين"]},
  {id:"credentials",weight:40,type:"both",en:"Requests for OTP codes, passwords, or sensitive bank data",ar:"طلب أكواد تحقق (OTP) أو كلمات مرور أو بيانات بنكية سرية",words:["password","verification code","otp","pin","bank details","cvv","credit card","national id","كلمة المرور","كود التحقق","رمز التحقق","بيانات البنك","الرقم السري","رقم البطاقة","صورة البطاقة","الرقم القومي"]},
@@ -208,4 +209,31 @@ function analyzeText(){
  saveHistory(text,score,riskClass);
  lastReport=`🛡️ TRUSTIFY Safety Report\nResult: ${riskText} (${score}%)\n${findings.map(f=>"- "+f.reason).join("\n")}\nCheck messages free at: https://pages.dev`;
  let html=`<div class="score-box"><span class="badge ${riskClass}">${riskText}</span><strong>${t.scoreLabel} ${score}%</strong></div>`;
-<footer id="footer">TRUSTIFY helps identify warning signs. It cannot guarantee that a message or offer is safe.<br>© 2026 TRUSTIFY. All rights reserved.</footer>
+ if(findings.length>0){
+  html+=`<div class="section-title">${t.detectedTitle}</div>`;
+  findings.forEach(f=>{
+   const badges=f.words.map(w=>`<span class="keywords">${w}</span>`).join(" ");
+   html+=`<div class="flag-item"><div>⚠️ ${f.reason}</div><div style="margin-top:6px;font-size:12px;color:#aabbd1">${t.matchedWords} ${badges}</div></div>`;
+  });
+ }else{html+=`<p style="color:#50dda6">✅ ${t.good}</p>`;}
+ html+=`<div class="tips-box"><strong>🛡️ ${t.tipsTitle}</strong><ul>${tips.map(tip=>`<li>${tip}</li>`).join("")}</ul></div>`;
+ html+=`<button class="copy-res" id="copyBtn">📋 ${t.copyBtn}</button><div class="disclaimer">${t.disclaimer}</div>`;
+ result.innerHTML=html;
+ result.style.display="block";
+ document.getElementById("copyBtn").addEventListener("click",()=>{
+  navigator.clipboard.writeText(lastReport);
+  document.getElementById("copyBtn").textContent="✅ "+t.copied;
+ });
+}
+document.getElementById("lang").addEventListener("click",()=>{language=language==="en"?"ar":"en";updateLanguage();});
+document.getElementById("messageTab").addEventListener("click",()=>setMode("message"));
+document.getElementById("jobTab").addEventListener("click",()=>setMode("job"));
+document.getElementById("analyze").addEventListener("click",analyzeText);
+document.getElementById("clearBtn").addEventListener("click",()=>{document.getElementById("userText").value="";document.getElementById("result").style.display="none";});
+document.getElementById("sampleMsgBtn").addEventListener("click",()=>{setMode("message");document.getElementById("userText").value=translations[language].sampleMsgText;analyzeText();});
+document.getElementById("sampleJobBtn").addEventListener("click",()=>{setMode("job");document.getElementById("userText").value=translations[language].sampleJobText;analyzeText();});
+document.getElementById("clearHistory").addEventListener("click",()=>{localStorage.removeItem("trustify_hist");renderHistory();});
+updateLanguage();
+</script>
+</body>
+</html>
