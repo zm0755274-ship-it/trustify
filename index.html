@@ -238,3 +238,88 @@ function updateLanguage(){
  document.getElementById("analyze").textContent=t.analyze;
  document.getElementById("historyTitle").textContent=t.historyTitle;
  document.getElementById("clearHistory").textContent=t.clearHist;
+document.getElementById("toolsTitle").textContent=t.toolsTitle;
+document.getElementById("toolsSub").textContent=t.toolsSub;
+document.getElementById("t1Name").textContent=t.t1Name;document.getElementById("t1Desc").textContent=t.t1Desc;document.getElementById("t1Btn").textContent=t.t1Btn;
+document.getElementById("t2Name").textContent=t.t2Name;document.getElementById("t2Desc").textContent=t.t2Desc;document.getElementById("t2Btn").textContent=t.t2Btn;
+document.getElementById("t3Name").textContent=t.t3Name;document.getElementById("t3Desc").textContent=t.t3Desc;document.getElementById("t3Btn").textContent=t.t3Btn;
+document.getElementById("supTitle").textContent=t.supTitle;document.getElementById("supDesc").textContent=t.supDesc;
+document.getElementById("copyWalletBtn").textContent=t.copyWallet;document.getElementById("bmcBtn").textContent=t.bmc;
+document.getElementById("aboutBtn").textContent=t.aboutBtn;document.getElementById("privacyBtn").textContent=t.privacyBtn;
+document.getElementById("closeModal").textContent=t.close;document.getElementById("footerTxt").textContent=t.footer;
+setMode(mode);renderHistory();
+}
+function setMode(newMode){
+mode=newMode;const t=translations[language];
+document.getElementById("messageTab").classList.toggle("active",mode==="message");
+document.getElementById("jobTab").classList.toggle("active",mode==="job");
+document.getElementById("inputLabel").textContent=mode==="job"?t.labelJob:t.labelMsg;
+document.getElementById("userText").placeholder=mode==="job"?t.placeholderJob:t.placeholderMsg;
+document.getElementById("result").style.display="none";
+}
+function saveHistory(text,score,riskClass){
+let hist=JSON.parse(localStorage.getItem("trustify_hist")||"[]");
+hist.unshift({text:text.slice(0,80),score,riskClass});
+if(hist.length>5)hist=hist.slice(0,5);
+localStorage.setItem("trustify_hist",JSON.stringify(hist));renderHistory();
+}
+function renderHistory(){
+const hist=JSON.parse(localStorage.getItem("trustify_hist")||"[]");
+const box=document.getElementById("historyBox"),list=document.getElementById("historyList");
+if(!hist.length){box.style.display="none";return;}
+box.style.display="block";
+list.innerHTML=hist.map(h=>`<div class="history-item"><span class="history-text">${h.text}</span><span class="badge ${h.riskClass}" style="padding:3px 10px;font-size:12px">${h.score}%</span></div>`).join("");
+}
+function analyzeText(){
+const text=document.getElementById("userText").value.trim();
+const t=translations[language],result=document.getElementById("result");
+if(!text){result.style.display="block";result.innerHTML=`<p class="warning">${t.empty}</p>`;return;}
+const lower=text.toLowerCase();let score=0,findings=[];
+rules.forEach(rule=>{
+if(rule.type==="job"&&mode!=="job")return;
+const matched=rule.words.filter(w=>lower.includes(w.toLowerCase()));
+if(matched.length>0){score+=rule.weight+(matched.length-1)*5;findings.push({reason:rule[language],words:matched});}
+});
+if(score>100)score=100;
+let riskClass="low",riskText=t.riskLow,tips=t.tipsLow;
+if(score>=50){riskClass="high";riskText=t.riskHigh;tips=t.tipsHigh;}
+else if(score>=20){riskClass="medium";riskText=t.riskMed;tips=t.tipsMed;}
+saveHistory(text,score,riskClass);
+lastReport=`🛡️ TRUSTIFY Safety Report\nResult: ${riskText} (${score}%)\n${findings.map(f=>"- "+f.reason).join("\n")}\nCheck messages free at: https://pages.dev`;
+let html=`<div class="score-box"><span class="badge ${riskClass}">${riskText}</span><strong>${t.scoreLabel} ${score}%</strong></div>`;
+if(findings.length>0){
+html+=`<div class="section-title">${t.detectedTitle}</div>`;
+findings.forEach(f=>{
+const badges=f.words.map(w=>`<span class="keywords">${w}</span>`).join(" ");
+html+=`<div class="flag-item"><div>⚠️ ${f.reason}</div><div style="margin-top:6px;font-size:12px;color:#aabbd1">${t.matchedWords} ${badges}</div></div>`;
+});
+}else{html+=`<p style="color:#50dda6">✅ ${t.good}</p>`;}
+html+=`<div class="tips-box"><strong>🛡️ ${t.tipsTitle}</strong><ul>${tips.map(tip=>`<li>${tip}</li>`).join("")}</ul></div>`;
+html+=`<button class="copy-res" id="copyBtn">📋 ${t.copyBtn}</button><div class="disclaimer">${t.disclaimer}</div>`;
+result.innerHTML=html;result.style.display="block";
+document.getElementById("copyBtn").addEventListener("click",()=>{navigator.clipboard.writeText(lastReport);document.getElementById("copyBtn").textContent="✅ "+t.copied;});
+}
+function openModal(title,body){
+document.getElementById("modalTitle").textContent=title;
+document.getElementById("modalBody").textContent=body;
+document.getElementById("modal").style.display="flex";
+}
+document.getElementById("lang").addEventListener("click",()=>{language=language==="en"?"ar":"en";updateLanguage();});
+document.getElementById("messageTab").addEventListener("click",()=>setMode("message"));
+document.getElementById("jobTab").addEventListener("click",()=>setMode("job"));
+document.getElementById("analyze").addEventListener("click",analyzeText);
+document.getElementById("clearBtn").addEventListener("click",()=>{document.getElementById("userText").value="";document.getElementById("result").style.display="none";});
+document.getElementById("sampleMsgBtn").addEventListener("click",()=>{setMode("message");document.getElementById("userText").value=translations[language].sampleMsgText;analyzeText();});
+document.getElementById("sampleJobBtn").addEventListener("click",()=>{setMode("job");document.getElementById("userText").value=translations[language].sampleJobText;analyzeText();});
+document.getElementById("clearHistory").addEventListener("click",()=>{localStorage.removeItem("trustify_hist");renderHistory();});
+document.getElementById("copyWalletBtn").addEventListener("click",()=>{navigator.clipboard.writeText(walletNumber);document.getElementById("copyWalletBtn").textContent=translations[language].walletCopied;});
+document.getElementById("aboutBtn").addEventListener("click",()=>openModal(translations[language].aboutBtn,translations[language].aboutBody));
+document.getElementById("privacyBtn").addEventListener("click",()=>openModal(translations[language].privacyBtn,translations[language].privacyBody));
+document.getElementById("closeModal").addEventListener("click",()=>{document.getElementById("modal").style.display="none";});
+if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js");}
+window.addEventListener("beforeinstallprompt",(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBtn").style.display="inline-block";});
+document.getElementById("installBtn").addEventListener("click",async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;document.getElementById("installBtn").style.display="none";}});
+updateLanguage();
+</script>
+</body>
+</html>
