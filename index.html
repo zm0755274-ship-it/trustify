@@ -186,3 +186,152 @@
                 <button class="chip" onclick="loadExample('scam')" data-ar="جرب رسالة احتيال" data-en="Try Scam Message">جرب رسالة احتيال</button>
                 <button class="chip" onclick="loadExample('job')" data-ar="جرب وظيفة وهمية" data-en="Try Fake Job">جرب وظيفة وهمية</button>
             </div>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">TRUST<span>IFY</span></div>
+            <button class="btn-lang" id="langBtn" onclick="toggleLang()">English</button>
+        </header>
+
+        <section class="hero">
+            <div class="tagline" data-ar="شريكك للأمان الرقمي" data-en="YOUR DIGITAL SAFETY PARTNER">شريكك للأمان الرقمي</div>
+            <h1>
+                <span style="color:#fff" data-ar="ابقَ آمنًا." data-en="Stay Safe.">ابقَ آمنًا.</span>
+                <span data-ar="اعتمد على Trustify." data-en="Stay Trustify.">اعتمد على Trustify.</span>
+            </h1>
+            <p data-ar="افحص الرسائل المشبوهة وعروض الوظائف الوهمية قبل أن تثق بها." data-en="Check suspicious messages and job offers before you trust them.">
+                افحص الرسائل المشبوهة وعروض الوظائف الوهمية قبل أن تثق بها.
+            </p>
+        </section>
+
+        <div class="tabs">
+            <button class="tab-btn active" id="tabMsg" onclick="setTab('msg')" data-ar="فحص رسالة" data-en="Message Check">فحص رسالة</button>
+            <button class="tab-btn" id="tabJob" onclick="setTab('job')" data-ar="فحص عرض وظيفة" data-en="Job Offer Check">فحص عرض وظيفة</button>
+        </div>
+
+        <div class="box">
+            <div style="font-weight:700; margin-bottom:8px;" data-ar="الصق الرسالة المشبوهة هنا" data-en="Paste your suspicious message here">الصق الرسالة المشبوهة هنا</div>
+            <div class="chips-row">
+                <button class="chip" onclick="clearBox()" data-ar="مسح" data-en="Clear">مسح</button>
+                <button class="chip" onclick="loadExample('scam')" data-ar="جرب رسالة احتيال" data-en="Try Scam Message">جرب رسالة احتيال</button>
+                <button class="chip" onclick="loadExample('job')" data-ar="جرب وظيفة وهمية" data-en="Try Fake Job">جرب وظيفة وهمية</button>
+            </div>
+            <textarea id="msgInput" placeholder="الصق نص الرسالة النصية أو رسالة واتساب هنا..."></textarea>
+            <button class="btn-analyze" onclick="runAnalysis()" data-ar="افحص الآن ←" data-en="Analyze Now →">افحص الآن ←</button>
+            <div class="privacy-hint" data-ar="🔒 يتم الفحص داخل متصفحك مباشرة ولا يتم حفظ رسائلك." data-en="🔒 Analysis runs locally in your browser. Nothing is stored.">
+                🔒 يتم الفحص داخل متصفحك مباشرة ولا يتم حفظ رسائلك.
+            </div>
+
+            <div class="result-card" id="resultCard">
+                <div class="result-title" id="resTitle"></div>
+                <ul id="resList"></ul>
+                <button class="btn-wa" id="waBtn" onclick="shareWA()" style="display:none;" data-ar="📲 مشاركة التحذير عبر واتساب" data-en="📲 Share Warning on WhatsApp">
+                    📲 مشاركة التحذير عبر واتساب
+                </button>
+            </div>
+        </div>
+
+        <div class="box">
+            <h3 style="margin-bottom:4px;" data-ar="🛡️ أدوات أمان موصى بها" data-en="🛡️ Recommended Security Tools">🛡️ أدوات أمان موصى بها</h3>
+            <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:14px;" data-ar="أدوات موثوقة لحماية حساباتك وأجهزتك:" data-en="Trusted tools to protect your accounts and devices:">أدوات موثوقة لحماية حساباتك وأجهزتك:</p>
+
+            <div class="tool-item">
+                <h4>Password Manager (Bitwarden)</h4>
+                <p data-ar="خزنة مجانية ومفتوحة المصدر لإنشاء وحفظ كلمات مرور قوية بأمان." data-en="Free open-source vault to generate and store strong passwords safely.">خزنة مجانية ومفتوحة المصدر لإنشاء وحفظ كلمات مرور قوية بأمان.</p>
+                <a class="btn-tool" href="https://bitwarden.com" target="_blank" rel="noopener" data-ar="استكشف الأداة ←" data-en="Explore Tool →">استكشف الأداة ←</a>
+            </div>
+            <div class="tool-item">
+                <h4>Link & File Scanner (VirusTotal)</h4>
+                <p data-ar="افحص الروابط والملفات المشبوهة بأكثر من 70 محرك حماية مجانًا." data-en="Analyze suspicious URLs and files with 70+ antivirus engines for free.">افحص الروابط والملفات المشبوهة بأكثر من 70 محرك حماية مجانًا.</p>
+                <a class="btn-tool" href="https://virustotal.com" target="_blank" rel="noopener" data-ar="افحص رابطًا ←" data-en="Scan Link →">افحص رابطًا ←</a>
+            </div>
+            <div class="tool-item">
+                <h4>Secure DNS (Cloudflare 1.1.1.1)</h4>
+                <p data-ar="احجب مواقع التصيد الاحتيالي وتصفح الإنترنت بسرعة على هاتفك." data-en="Block malicious phishing websites and browse faster on mobile.">احجب مواقع التصيد الاحتيالي وتصفح الإنترنت بسرعة على هاتفك.</p>
+                <a class="btn-tool" href="https://one.one" target="_blank" rel="noopener" data-ar="احصل على التطبيق ←" data-en="Get App →">احصل على التطبيق ←</a>
+            </div>
+        </div>
+
+        <div class="support-card">
+            <h3 data-ar="💙 ادعم TRUSTIFY" data-en="💙 Support TRUSTIFY">💙 ادعم TRUSTIFY</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin:8px 0 14px;" data-ar="موقع TRUSTIFY مجاني 100% وبدون إعلانات. إذا ساعدك في حمايتك من الاحتيال، يمكنك دعم استمرارنا." data-en="TRUSTIFY is 100% free and ad-free. If it helped protect you from a scam, consider supporting our mission.">
+                موقع TRUSTIFY مجاني 100% وبدون إعلانات. إذا ساعدك في حمايتك من الاحتيال، يمكنك دعم استمرارنا.
+            </p>
+            <button class="btn-support" id="copyWalletBtn" onclick="copyWallet()" data-ar="📋 نسخ رقم InstaPay / المحفظة" data-en="📋 Copy InstaPay / Wallet Number">📋 نسخ رقم InstaPay / المحفظة</button>
+        </div>
+
+        <footer>
+            <p data-ar="يساعدك TRUSTIFY في اكتشاف علامات الخطر، ولا يضمن أمان أي رسالة أو عرض وظيفة." data-en="TRUSTIFY helps identify warning signs. It cannot guarantee that a message or offer is safe.">
+                يساعدك TRUSTIFY في اكتشاف علامات الخطر، ولا يضمن أمان أي رسالة أو عرض وظيفة.
+            </p>
+            <p style="margin-top:8px;">© 2026 TRUSTIFY. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        let lang = 'ar';
+        let waShareText = '';
+        const WALLET = "01113565346";
+
+        function toggleLang() {
+            lang = lang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langBtn').innerText = lang === 'ar' ? 'English' : 'العربية';
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.innerText = el.getAttribute('data-' + lang);
+            });
+            document.getElementById('msgInput').placeholder = lang === 'ar'
+                ? 'الصق نص الرسالة النصية أو رسالة واتساب هنا...'
+                : 'Paste a message, SMS, or WhatsApp text here...';
+        }
+
+        function setTab(m) {
+            document.getElementById('tabMsg').classList.toggle('active', m === 'msg');
+            document.getElementById('tabJob').classList.toggle('active', m === 'job');
+            document.getElementById('resultCard').style.display = 'none';
+        }
+
+        function clearBox() {
+            document.getElementById('msgInput').value = '';
+            document.getElementById('resultCard').style.display = 'none';
+        }
+
+        function loadExample(type) {
+            if (type === 'scam') {
+                setTab('msg');
+                document.getElementById('msgInput').value = lang === 'ar'
+                    ? 'عزيزي العميل، تم تعليق بطاقتك البنكية مؤقتاً. يرجى تحديث بياناتك والرقم السري خلال 24 ساعة عبر الرابط: http://bit.ly'
+                    : 'URGENT: Your bank card has been temporarily suspended. Verify your PIN within 24 hours at http://bit.ly';
+            } else {
+                setTab('job');
+                document.getElementById('msgInput').value = lang === 'ar'
+                    ? 'فرصة عمل من المنزل! اربح 4000 جنيه يومياً من لايكات الفيديوهات. تواصل واتساب فوراً وادفع 250 جنيه رسوم تفعيل الحساب.'
+                    : 'Work from home! Earn $400 daily liking videos. Contact us on WhatsApp now and pay a $25 activation fee.';
+            }
+        }
+
+        function runAnalysis() {
+            const text = document.getElementById('msgInput').value.trim();
+            if (!text) return;
+
+            let score = 0;
+            let reasons = [];
+            const checks = [
+                { re: /(bit\.ly|tinyurl|t\.co|is\.gd|ngrok|verify|login|free)/i, pts: 3, ar: 'يحتوي النص على رابط مختصر أو غير رسمي يُستخدم في التصيد.', en: 'Contains a shortened or suspicious phishing link.' },
+                { re: /(الرقم السري|كلمة المرور|رمز التحقق|otp|pin|cvv|بيانات البطاقة|تحديث بيانات)/i, pts: 4, ar: 'يطلب بيانات سرية أو رمز تحقق (OTP/PIN) – البنوك لا تطلبها أبداً.', en: 'Requests sensitive credentials or OTP/PIN codes.' },
+                { re: /(عاجل|فوراً|خلال 24 ساعة|تعليق|إيقاف|حظر|urgent|suspended|immediately)/i, pts: 2, ar: 'يستخدم أسلوب الاستعجال والتخويف للضغط عليك.', en: 'Uses urgency or fear tactics to rush your decision.' },
+                { re: /(رسوم|تحويل|فودافون كاش|انستا باي|تفعيل الحساب|fee|deposit|usdt|crypto)/i, pts: 3, ar: 'يطلب دفع رسوم أو تحويل أموال – علامة مؤكدة على الاحتيال.', en: 'Asks for upfront fees or money transfers.' },
+                { re: /(اربح|يومياً|بدون خبرة|لايكات|واتساب|تليجرام|earn \$|daily|whatsapp|telegram)/i, pts: 2, ar: 'يعد بأرباح غير منطقية مقابل مهام بسيطة عبر تطبيقات الدردشة.', en: 'Promises unrealistic daily income via messaging apps.' }
+            ];
+
+            checks.forEach(c => {
+                if (c.re.test(text)) {
+                    score += c.pts;
+                    reasons.push(c[lang]);
+                }
+            });
+
+            const card = document.getElementById('resultCard');
+            const title = document.getElementById('resTitle');
+            const list = document.getElementById('resList');
