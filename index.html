@@ -197,8 +197,9 @@ function checkNow() {
   });
 }
 
-function sendWA() {
-  window.open('https://wa.me' + encodeURIComponent(waMsg), '_blank');
+  function sendWA() {
+  const link = 'https://whatsapp.com' + encodeURIComponent(waMsg.replace('pages.dev', 'trustify-30u.pages.dev'));
+  window.open(link, '_blank');
 }
 
 function copyNum() {
