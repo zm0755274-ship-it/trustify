@@ -3,257 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TRUSTIFY | شريكك للأمان الرقمي وكشف الاحتيال</title>
+    <title>TRUSTIFY | شريكك للأمان الرقمي</title>
     <meta name="description" content="افحص الرسائل المشبوهة وعروض الوظائف الوهمية مجاناً وبخصوصية تامة قبل أن تثق بها.">
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f8fafc;
+            --bg-main: #060d1a;
+            --bg-card: #0d1829;
+            --bg-input: #08101e;
+            --accent: #0ea5e9;
+            --accent-hover: #0284c7;
+            --text-main: #f1f5f9;
             --text-muted: #94a3b8;
+            --border: #1e293b;
             --danger: #ef4444;
             --warning: #f59e0b;
             --success: #10b981;
-            --border: #334155;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Cairo', 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
+            background-color: var(--bg-main);
+            color: var(--text-main);
             line-height: 1.6;
-            padding-bottom: 40px;
         }
-        .container { max-width: 850px; margin: 0 auto; padding: 0 20px; }
+        .container { max-width: 680px; margin: 0 auto; padding: 0 18px; }
+        
+        /* Header */
         header {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 0; border-bottom: 1px solid var(--border);
+            padding: 18px 0; border-bottom: 1px solid var(--border);
         }
-        .logo { font-size: 1.6rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
-        .logo span { color: var(--primary); }
-        .nav-actions { display: flex; gap: 10px; }
-        .btn-outline {
-            background: transparent; border: 1px solid var(--border); color: var(--text);
-            padding: 6px 14px; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 600;
-            transition: 0.2s;
+        .brand { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; color: #fff; }
+        .brand span { color: var(--accent); }
+        .btn-lang {
+            background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main);
+            padding: 6px 14px; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 0.9rem;
         }
-        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
-        .hero { text-align: center; padding: 45px 0 30px; }
-        .badge {
-            display: inline-block; background: rgba(37, 99, 235, 0.15); color: #60a5fa;
-            padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 15px;
+        .btn-lang:hover { border-color: var(--accent); }
+
+        /* Hero */
+        .hero { text-align: center; padding: 36px 0 24px; }
+        .tagline {
+            color: var(--accent); font-size: 0.8rem; font-weight: 800;
+            letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px;
         }
-        .hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
-        .hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
-        .tool-card {
-            background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-            padding: 25px; margin-top: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        .hero h1 { font-size: 2rem; font-weight: 800; line-height: 1.3; margin-bottom: 10px; }
+        .hero h1 span { color: var(--accent); display: block; }
+        .hero p { color: var(--text-muted); font-size: 0.98rem; max-width: 480px; margin: 0 auto; }
+
+        /* Tabs */
+        .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+        .tab-btn {
+            background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+            padding: 12px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 0.95rem;
+            cursor: pointer; transition: 0.2s;
         }
-        .tabs { display: flex; gap: 10px; margin-bottom: 18px; }
-        .tab {
-            flex: 1; padding: 12px; border: 1px solid var(--border); background: var(--bg);
-            color: var(--text-muted); border-radius: 10px; cursor: pointer; font-family: inherit;
-            font-weight: 700; font-size: 1rem; transition: 0.2s;
+        .tab-btn.active {
+            background: rgba(14, 165, 233, 0.12); border-color: var(--accent); color: #fff;
         }
-        .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-        textarea {
-            width: 100%; height: 140px; background: var(--bg); border: 1px solid var(--border);
-            border-radius: 12px; padding: 15px; color: var(--text); font-family: inherit;
-            font-size: 1rem; resize: vertical; outline: none; transition: 0.2s;
+
+        /* Main Box */
+        .box {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 14px; padding: 20px; margin-bottom: 24px;
         }
-        textarea:focus { border-color: var(--primary); }
-        .quick-actions {
-            display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 10px; margin: 12px 0 18px;
-        }
-        .examples { display: flex; gap: 8px; flex-wrap: wrap; }
+        .box-label { font-weight: 700; margin-bottom: 10px; display: block; font-size: 0.95rem; }
+        .chips-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
         .chip {
-            background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text-muted);
-            padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; font-family: inherit;
+            background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);
+            padding: 5px 12px; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-family: inherit;
         }
-        .chip:hover { color: #fff; border-color: var(--text-muted); }
-        .btn-primary {
-            width: 100%; background: var(--primary); color: #fff; border: none; padding: 14px;
-            border-radius: 12px; font-size: 1.1rem; font-weight: 700; cursor: pointer; font-family: inherit;
-            transition: 0.2s;
+        .chip:hover { border-color: var(--accent); color: #fff; }
+        textarea {
+            width: 100%; height: 130px; background: var(--bg-input); border: 1px solid var(--border);
+            border-radius: 10px; padding: 14px; color: var(--text-main); font-family: inherit;
+            font-size: 0.95rem; resize: vertical; outline: none; margin-bottom: 14px;
         }
-        .btn-primary:hover { background: var(--primary-dark); }
-        .privacy-note {
-            text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;
-            display: flex; align-items: center; justify-content: center; gap: 6px;
+        textarea:focus { border-color: var(--accent); }
+        .btn-analyze {
+            width: 100%; background: var(--accent); color: #031525; border: none;
+            padding: 13px; border-radius: 10px; font-family: inherit; font-size: 1.05rem;
+            font-weight: 800; cursor: pointer; transition: 0.2s;
         }
-        .result-box {
-            margin-top: 20px; padding: 20px; border-radius: 12px; display: none;
-            border: 1px solid var(--border); background: var(--bg);
+        .btn-analyze:hover { background: var(--accent-hover); color: #fff; }
+        .privacy-hint {
+            text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 10px;
         }
-        .result-header { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
-        .result-list { margin: 10px 20px; color: var(--text-muted); }
-        .result-list li { margin-bottom: 6px; }
-        .btn-whatsapp {
-            display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #000;
-            font-weight: 700; padding: 10px 18px; border-radius: 10px; text-decoration: none;
-            margin-top: 15px; border: none; cursor: pointer; font-family: inherit; font-size: 0.95rem;
+
+        /* Result Card */
+        .result-card {
+            display: none; margin-top: 18px; padding: 16px; border-radius: 10px;
+            background: var(--bg-input); border: 1px solid var(--border);
         }
-        .section-title { font-size: 1.4rem; font-weight: 800; margin: 40px 0 15px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; }
-        .card-mini {
-            background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+        .result-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 8px; }
+        .result-card ul { padding-inline-start: 20px; color: var(--text-muted); font-size: 0.9rem; }
+        .result-card li { margin-bottom: 5px; }
+        .btn-wa {
+            display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #000;
+            border: none; padding: 8px 14px; border-radius: 8px; font-family: inherit; font-weight: 700;
+            font-size: 0.88rem; cursor: pointer; margin-top: 12px;
         }
-        .card-mini h4 { margin-bottom: 8px; font-size: 1.05rem; }
-        .card-mini p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; }
-        .card-mini a { color: #60a5fa; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
-        .support-box {
-            background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(16,185,129,0.1));
-            border: 1px solid var(--border); border-radius: 16px; padding: 25px; margin-top: 35px; text-align: center;
+
+        /* History */
+        .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .history-item {
+            background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px;
+            padding: 10px 12px; margin-bottom: 8px; font-size: 0.85rem; display: flex; justify-content: space-between;
         }
-        .support-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 15px; }
-        footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 40px; border-top: 1px solid var(--border); padding-top: 20px; }
+
+        /* Security Tools */
+        .section-heading { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+        .section-sub { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px; }
+        .tool-item {
+            background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px;
+            padding: 16px; margin-bottom: 12px;
+        }
+        .tool-item h4 { color: var(--accent); font-size: 1rem; margin-bottom: 6px; }
+        .tool-item p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 12px; }
+        .btn-tool {
+            display: block; text-align: center; background: var(--bg-card); border: 1px solid var(--border);
+            color: var(--text-main); text-decoration: none; padding: 9px; border-radius: 8px;
+            font-size: 0.9rem; font-weight: 700;
+        }
+        .btn-tool:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* Support */
+        .support-card {
+            background: linear-gradient(180deg, #0d1d36 0%, #091322 100%);
+            border: 1px solid #1e3a5f; border-radius: 14px; padding: 22px; text-align: center; margin-bottom: 24px;
+        }
+        .support-card h3 { margin-bottom: 8px; font-size: 1.15rem; }
+        .support-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
+        .btn-support {
+            display: block; width: 100%; max-width: 320px; margin: 0 auto 10px;
+            background: var(--bg-input); border: 1px solid var(--accent); color: #fff;
+            padding: 10px; border-radius: 9px; font-family: inherit; font-weight: 700; cursor: pointer;
+            text-decoration: none; font-size: 0.9rem;
+        }
+
+        /* Footer & Modal */
+        footer { text-align: center; padding: 20px 0 36px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.82rem; }
+        .footer-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 12px; }
+        .footer-links a { color: var(--accent); text-decoration: none; font-weight: 700; cursor: pointer; }
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+            align-items: center; justify-content: center; padding: 20px; z-index: 99;
+        }
+        .modal-content {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            max-width: 500px; width: 100%; padding: 22px;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <div class="logo">🛡️ TRUST<span>IFY</span></div>
-            <div class="nav-actions">
-                <button class="btn-outline" id="langToggle" onclick="toggleLanguage()">English</button>
-            </div>
+            <div class="brand">TRUST<span>IFY</span></div>
+            <button class="btn-lang" id="langBtn" onclick="toggleLang()">English</button>
         </header>
 
         <section class="hero">
-            <div class="badge" data-ar="شريكك للأمان الرقمي" data-en="YOUR DIGITAL SAFETY PARTNER">شريكك للأمان الرقمي</div>
-            <h1 data-ar="ابقَ آمنًا. اعتمد على Trustify." data-en="Stay Safe. Stay Trustify.">ابقَ آمنًا. اعتمد على Trustify.</h1>
-            <p data-ar="افحص الرسائل المشبوهة وعروض الوظائف الوهمية قبل أن تثق بها أو تشارك بياناتك." data-en="Check suspicious messages and job offers before you trust them.">افحص الرسائل المشبوهة وعروض الوظائف الوهمية قبل أن تثق بها أو تشارك بياناتك.</p>
+            <div class="tagline" data-ar="شريكك للأمان الرقمي" data-en="YOUR DIGITAL SAFETY PARTNER">شريكك للأمان الرقمي</div>
+            <h1>
+                <span style="color:#fff" data-ar="ابقَ آمنًا." data-en="Stay Safe.">ابقَ آمنًا.</span>
+                <span data-ar="اعتمد على Trustify." data-en="Stay Trustify.">اعتمد على Trustify.</span>
+            </h1>
+            <p data-ar="افحص الرسائل المشبوهة وعروض الوظائف الوهمية قبل أن تثق بها." data-en="Check suspicious messages and job offers before you trust them.">
+                افحص الرسائل المشبوهة وعروض الوظائف الوهمية قبل أن تثق بها.
+            </p>
         </section>
 
-        <div class="tool-card">
-            <div class="tabs">
-                <button class="tab active" id="tabMsg" onclick="switchTab('msg')" data-ar="📩 فحص رسالة مشبوهة" data-en="📩 Message Check">📩 فحص رسالة مشبوهة</button>
-                <button class="tab" id="tabJob" onclick="switchTab('job')" data-ar="💼 فحص عرض وظيفة" data-en="💼 Job Offer Check">💼 فحص عرض وظيفة</button>
-            </div>
-
-            <textarea id="inputText" placeholder="الصق نص الرسالة أو عرض الوظيفة المشبوه هنا..."></textarea>
-
-            <div class="quick-actions">
-                <div class="examples">
-                    <button class="chip" onclick="fillExample('scam')" data-ar="🧪 جرب رسالة احتيال" data-en="🧪 Try Scam Message">🧪 جرب رسالة احتيال</button>
-                    <button class="chip" onclick="fillExample('job')" data-ar="🧪 جرب وظيفة وهمية" data-en="🧪 Try Fake Job">🧪 جرب وظيفة وهمية</button>
-                </div>
-                <button class="chip" onclick="clearInput()" data-ar="🗑️ مسح النص" data-en="🗑️ Clear">🗑️ مسح النص</button>
-            </div>
-
-            <button class="btn-primary" onclick="analyzeText()" data-ar="افحص الآن ←" data-en="Analyze Now →">افحص الآن ←</button>
-            <div class="privacy-note" data-ar="🔒 خصوصيتك محمية: يتم الفحص داخل متصفحك مباشرة ولا يتم حفظ رسائلك على أي خادم." data-en="🔒 Privacy First: Analysis runs locally in your browser. Nothing is stored.">
-                🔒 خصوصيتك محمية: يتم الفحص داخل متصفحك مباشرة ولا يتم حفظ رسائلك على أي خادم.
-            </div>
-
-            <div class="result-box" id="resultBox">
-                <div class="result-header" id="resultTitle"></div>
-                <ul class="result-list" id="resultReasons"></ul>
-                <button class="btn-whatsapp" id="shareBtn" onclick="shareWhatsApp()" style="display:none;" data-ar="📲 مشاركة التحذير عبر واتساب" data-en="📲 Share Warning on WhatsApp">
-                    📲 مشاركة التحذير عبر واتساب
-                </button>
-            </div>
+        <div class="tabs">
+            <button class="tab-btn active" id="tabMsg" onclick="setTab('msg')" data-ar="فحص رسالة" data-en="Message Check">فحص رسالة</button>
+            <button class="tab-btn" id="tabJob" onclick="setTab('job')" data-ar="فحص عرض وظيفة" data-en="Job Offer Check">فحص عرض وظيفة</button>
         </div>
 
-        <h3 class="section-title" data-ar="🛡️ أدوات أمان موصى بها" data-en="🛡️ Recommended Security Tools">🛡️ أدوات أمان موصى بها</h3>
-        <div class="grid-3">
-            <div class="card-mini">
-                <h4 data-ar="مدير كلمات المرور (Bitwarden)" data-en="Password Manager (Bitwarden)">مدير كلمات المرور (Bitwarden)</h4>
-                <p data-ar="خزنة مجانية ومفتوحة المصدر لإنشاء وحفظ كلمات مرور قوية بأمان." data-en="Free open-source vault to generate and store strong passwords safely.">خزنة مجانية ومفتوحة المصدر لإنشاء وحفظ كلمات مرور قوية بأمان.</p>
-                <a href="https://bitwarden.com" target="_blank" rel="noopener" data-ar="استكشف الأداة ←" data-en="Explore Tool →">استكشف الأداة ←</a>
+        <div class="box">
+            <label class="box-label" id="boxLabel" data-ar="الصق الرسالة المشبوهة هنا" data-en="Paste your suspicious message here">الصق الرسالة المشبوهة هنا</label>
+            <div class="chips-row">
+                <button class="chip" onclick="clearBox()" data-ar="مسح" data-en="Clear">مسح</button>
+                <button class="chip" onclick="loadExample('scam')" data-ar="جرب رسالة احتيال" data-en="Try Scam Message">جرب رسالة احتيال</button>
+                <button class="chip" onclick="loadExample('job')" data-ar="جرب وظيفة وهمية" data-en="Try Fake Job">جرب وظيفة وهمية</button>
             </div>
-            <div class="card-mini">
-                <h4 data-ar="فاحص الروابط والملفات (VirusTotal)" data-en="Link & File Scanner (VirusTotal)">فاحص الروابط والملفات (VirusTotal)</h4>
-                <p data-ar="افحص أي رابط أو ملف مشبوه بأكثر من 70 برنامج حماية مجانًا." data-en="Analyze suspicious URLs and files with 70+ antivirus engines for free.">افحص أي رابط أو ملف مشبوه بأكثر من 70 برنامج حماية مجانًا.</p>
-                <a href="https://virustotal.com" target="_blank" rel="noopener" data-ar="افحص رابطًا ←" data-en="Scan Link →">افحص رابطًا ←</a>
-            </div>
-            <div class="card-mini">
-                <h4 data-ar="تصفح آمن (Cloudflare 1.1.1.1)" data-en="Secure DNS (Cloudflare 1.1.1.1)">تصفح آمن (Cloudflare 1.1.1.1)</h4>
-                <p data-ar="احجب مواقع التصيد الاحتيالي وتصفح الإنترنت بسرعة وأمان على هاتفك." data-en="Block malicious phishing websites and browse faster on mobile.">احجب مواقع التصيد الاحتيالي وتصفح الإنترنت بسرعة وأمان على هاتفك.</p>
-                <a href="https://one.one" target="_blank" rel="noopener" data-ar="احصل على التطبيق ←" data-en="Get App →">احصل على التطبيق ←</a>
-            </div>
-        </div>
-
-        <div class="support-box">
-            <h3 data-ar="💙 ادعم استمرار TRUSTIFY" data-en="💙 Support TRUSTIFY">💙 ادعم استمرار TRUSTIFY</h3>
-            <p style="color: var(--text-muted); margin-top: 8px;" data-ar="موقع TRUSTIFY مجاني 100% وبدون إعلانات. إذا ساعدك في حمايتك من عملية احتيال، يمكنك دعم استمرار المشروع." data-en="TRUSTIFY is 100% free and ad-free. If it helped protect you from a scam, consider supporting our mission.">
-                موقع TRUSTIFY مجاني 100% وبدون إعلانات. إذا ساعدك في حمايتك من عملية احتيال، يمكنك دعم استمرار المشروع.
-            </p>
-            <div class="support-btns">
-                <button class="btn-outline" onclick="copyWallet()" id="copyBtn" data-ar="📋 نسخ رقم InstaPay / المحفظة" data-en="📋 Copy InstaPay / Wallet Number">📋 نسخ رقم InstaPay / المحفظة</button>
-            </div>
-        </div>
-
-        <footer>
-            <p data-ar="يساعدك TRUSTIFY في اكتشاف علامات الخطر، ولكنه لا يضمن أمان أي رسالة بنسبة 100%." data-en="TRUSTIFY helps identify warning signs. It cannot guarantee that a message or offer is safe.">
-                يساعدك TRUSTIFY في اكتشاف علامات الخطر، ولكنه لا يضمن أمان أي رسالة بنسبة 100%.
-            </p>
-            <p style="margin-top: 8px;">© 2026 TRUSTIFY. All rights reserved.</p>
-        </footer>
-    </div>
-
-    <script>
-        let currentLang = 'ar';
-        let currentTab = 'msg';
-        let lastWarningSummary = '';
-
-        // ضع رقم محفظتك أو حساب انستا باي هنا
-        const WALLET_NUMBER = "01113565346";
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            document.documentElement.lang = currentLang;
-            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-            document.getElementById('langToggle').innerText = currentLang === 'ar' ? 'English' : 'العربية';
-
-            document.querySelectorAll('[data-ar]').forEach(el => {
-                el.innerText = el.getAttribute(`data-${currentLang}`);
-            });
-
-            const textarea = document.getElementById('inputText');
-            textarea.placeholder = currentLang === 'ar'
-                ? 'الصق نص الرسالة أو عرض الوظيفة المشبوه هنا...'
-                : 'Paste your suspicious message or job offer here...';
-        }
-
-        function switchTab(tab) {
-            currentTab = tab;
-            document.getElementById('tabMsg').classList.toggle('active', tab === 'msg');
-            document.getElementById('tabJob').classList.toggle('active', tab === 'job');
-            document.getElementById('resultBox').style.display = 'none';
-        }
-
-        function fillExample(type) {
-            if (type === 'scam') {
-                switchTab('msg');
-                document.getElementById('inputText').value = currentLang === 'ar'
-                    ? "عزيزي العميل، تم إيقاف حسابك البنكي مؤقتاً. يرجى تحديث بياناتك ورقم البطاقة والرقم السري عبر الرابط التالي خلال 24 ساعة لتجنب الحظر النهائي: http://bit.ly"
-                    : "URGENT: Your bank account has been suspended. Verify your PIN and card details within 24 hours at http://bit.ly to avoid permanent closure.";
-            } else {
-                switchTab('job');
-                document.getElementById('inputText').value = currentLang === 'ar'
-                    ? "فرصة عمل من المنزل! اربح 5000 جنيه يومياً بمجرد الضغط على إعجابات الفيديوهات لمدة ساعة. للتقديم تواصل واتساب فوراً وادفع رسوم تسجيل رمزية 200 جنيه لتفعيل الحساب."
-                    : "Work from home! Earn $500 daily just by liking videos for 1 hour. Contact us on WhatsApp/Telegram immediately and pay a small $30 registration fee to start.";
-            }
-        }
-
-        function clearInput() {
-            document.getElementById('inputText').value = '';
-            document.getElementById('resultBox').style.display = 'none';
-        }
-
-        function analyzeText() {
-            const text = document.getElementById('inputText').value.trim();
-            if (!text) return;
-
-            const lower = text.toLowerCase();
-            let score = 0;
-            let reasons = [];
-
-            const rules = [
-                { regex: /(bit\.ly|tinyurl|t\.co|is\.gd|ngrok|pages\.dev|free|verify|update-bank|login)/i, points: 3, ar: "يحتوي النص على رابط مختصر أو غير رسمي يُستخدم بكثرة في التصيد.", en: "Contains a shortened or suspicious link commonly used in phishing." },
-                { regex: /(الرقم السري|كلمة المرور|رمز التحقق|otp|pin|cvv|بيانات البطاقة|تحديث بيانات)/i, points: 4, ar: "يطلب بيانات سرية أو رموز تحقق (OTP/PIN) – الجهات الرسمية لا تطلبها أبداً.", en: "Asks for sensitive credentials or OTP/PIN – legitimate entities never ask for this." },
-                { regex: /(عاجل|فوراً|خلال 24 ساعة|إيقاف حسابك|حظر|urgent|suspended|immediately|24 hours)/i, points: 2, ar: "يستخدم أسلوب الاستعجال والتخويف لدفعك للتصرف دون تفكير.", en: "Uses urgency or fear tactics to pressure you into acting quickly." },
